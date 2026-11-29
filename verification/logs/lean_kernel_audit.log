@@ -1,0 +1,71 @@
+lean.exe sha256 ab2545b2704f9d7845aa2bb1f410c6a7f28f04eb85e3708b4e82a4376b5e7fbb
+leanchecker.exe sha256 a50770a8e668216d4a7640b4e9f047b8793c0aa8ce637e2050caa340c08d9767
+lean4export.exe sha256 4932d14990ae1be6df19c51e214532b80de13f1f3f488e85065e437d1d60c90f
+nanoda_bin.exe sha256 9868b0bf3b012d42e09bab03680d654c8cc05f4a1685a6e50ef2f7f35833204a
+REUSE ChallengeCore.olean (ef064a99f14a6ab1574b9e3a55df7935bcba7e2009bbdf9b63bf69af350095c7)
+REUSE BridgeCore.olean (f8c3bb43cfb02affba4390717b5964d22665504952e88f1cd96c1ad3a948abe1)
+REUSE BridgeEquiv.olean (aeb503406e79e68adcbbe4f6253c7642e9f2084a4247affaf9a900368f4980b9)
+REUSE R6Solution.olean (064a654e64c9ae9d24d1aa105fbae863ac6218734de4a4b3a3c7293cc794ddcd)
+AXIOMS Audit exit 0 (21.36s)
+Disc005uPlusTwoChallenge.pf_ord_plus_two (m k : ℕ) (hm : 2 ≤ m) (orders : Fin k → Equiv.Perm (Fin (4 * m)))
+  (weights : Fin k → ℚ) (h : Disc005uPlusTwoChallenge.SignRepresents orders weights) :
+  (4 * m).choose (2 * m) + 4 ≤ 2 * k
+'Disc005uPlusTwoChallenge.pf_ord_plus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disc005uPlusTwoFull.pf_ord_plus_two {m k : ℕ} (hm : 2 ≤ m) (orders : Fin k → Equiv.Perm (FocusR3Count.Vertex m))
+  (weights : Fin k → ℚ) (identity : Disc005uOrderBridge.Represents orders weights) : (4 * m).choose (2 * m) + 4 ≤ 2 * k
+'Disc005uPlusTwoFull.pf_ord_plus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disc005uOrderBridge.represents_universal {m k : ℕ} (orders : Fin k → Equiv.Perm (FocusR3Count.Vertex m))
+  (weights : Fin k → ℚ) (identity : Disc005uOrderBridge.Represents orders weights) : FocusR3LowerBound.Universal orders
+'Disc005uOrderBridge.represents_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disc005uOrderBridge.represents_lower_bound_doubled {m k : ℕ} (orders : Fin k → Equiv.Perm (FocusR3Count.Vertex m))
+  (weights : Fin k → ℚ) (identity : Disc005uOrderBridge.Represents orders weights) : (4 * m).choose (2 * m) ≤ 2 * k
+'Disc005uOrderBridge.represents_lower_bound_doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+DISC005UChallenge.universal_lower_bound_doubled (m k : ℕ) (orders : Fin k → Equiv.Perm (Fin (4 * m)))
+  (universal : DISC005UChallenge.Universal m k orders) : (4 * m).choose (2 * m) ≤ 2 * k
+'DISC005UChallenge.universal_lower_bound_doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+DISC005UChallenge.r5_lower_bound (m k : ℕ) (orders : Fin k → Equiv.Perm (Fin (4 * m)))
+  (universal : DISC005UChallenge.Universal m k orders) : 3 ^ m ≤ k
+'DISC005UChallenge.r5_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DISC005UChallenge.every_yes_has_hitting_order (m : ℕ) (G R : SimpleGraph (Fin (4 * m))) (red_sub : R ≤ G)
+  (yes : DISC005UChallenge.IsYes m G R) : ∃ σ, DISC005UChallenge.Hits m G R σ
+'DISC005UChallenge.every_yes_has_hitting_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+DISC005UBridge.universal_lower_bound_doubled (m k : ℕ) (orders : Fin k → Equiv.Perm (Fin (4 * m)))
+  (universal : DISC005UChallengeCore.Universal m k orders) : (4 * m).choose (2 * m) ≤ 2 * k
+'DISC005UBridge.universal_lower_bound_doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+bridge_matches_accepted_challenge_core : DISC005UChallengeCore.LowerBoundTarget
+'bridge_matches_accepted_challenge_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LEANCHECKER PlusTwoSolution exit 0 (32.735s)
+
+LEANCHECKER R6Solution exit 0 (32.343s)
+
+LEANCHECKER Audit exit 0 (29.938s)
+
+NEG_COMPILE NegAxiom exit 0 (expected_compile=True)
+NEG_COMPILE NegSorry exit 0 (expected_compile=True)
+NEG_COMPILE NegType exit 1 (expected_compile=False)
+NANODA PlusTwoSolution exit 0 (expect=True, export=16.141s, nanoda=3.406s)
+Checked 8794 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+
+NANODA R6Solution exit 0 (expect=True, export=19.937s, nanoda=5.578s)
+Checked 11883 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+
+NANODA Audit exit 0 (expect=True, export=19.984s, nanoda=3.25s)
+Checked 8955 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+
+NANODA NegAxiom exit 1 (expect=False, export=3.485s, nanoda=0.062s)
+Error: export file declares unpermitted axiom "cheat"
+
+run with `-h` or `--help` for help
+
+NANODA NegSorry exit 1 (expect=False, export=3.422s, nanoda=0.047s)
+Error: export file declares unpermitted axiom "sorryAx"
+
+run with `-h` or `--help` for help
+

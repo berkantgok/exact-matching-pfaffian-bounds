@@ -1,0 +1,2 @@
+# Keep every file byte-exact (hashes and the byte-identical OPB check depend on it)
+* -text

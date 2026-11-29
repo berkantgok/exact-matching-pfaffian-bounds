@@ -1,0 +1,10 @@
+{
+  "pool_sha256": "50ccc452ff96f8fae8f4b673882b171dc72a8f1fd3c0350dc07fd8e2e5260443",
+  "supports": 732,
+  "distinct_supports_as_sets": 714,
+  "distinct_S8_orbits": 78,
+  "sum_orbit_sizes_all_732": 1275050,
+  "labelled_supports_in_union_of_distinct_orbits": 998550,
+  "max_class_multiplicity": 315,
+  "seconds": 25.96
+}

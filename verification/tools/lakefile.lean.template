@@ -1,0 +1,16 @@
+import Lake
+open Lake DSL
+
+package disc005u where
+
+require mathlib from git
+  "https://github.com/leanprover-community/mathlib4.git" @ "5e932f97dd25535344f80f9dd8da3aab83df0fe6"
+
+@[default_target]
+lean_lib Disc005u where
+  roots := #[`BalancedCuts, `BridgeCore, `BridgeEquiv, `BridgeExist, `BridgePfaffian,
+    `ChallengeCore, `FocusInterblock, `FocusR2Existence, `FocusR2Isolation,
+    `FocusR2Matrix, `FocusR2Swap, `FocusR3Alternation, `FocusR3Count,
+    `FocusR3Factors, `FocusR3LowerBound, `FocusR3MatrixBound, `FocusR3Witness,
+    `OrderBridge, `PfaffianSpecialization, `PlusTwo, `PlusTwoFull,
+    `PlusTwoSolution, `R6Solution, `Round2Pfaffian]

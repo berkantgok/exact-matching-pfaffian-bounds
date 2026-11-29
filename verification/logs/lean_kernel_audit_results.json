@@ -1,0 +1,225 @@
+{
+  "zero_sorry_verified_across_all_24_modules": true,
+  "module_count": 24,
+  "modules": {
+    "BalancedCuts": {
+      "lean_sha256": "0db945e14dbb6cf412274bd382cecc86cbd84e250d17d8e2a0f07fd33078b221",
+      "olean_sha256": "68730fbc1a7b6beefd505bc99aefae5e3a47e4795a22bba3c82fec9f264ffc69",
+      "recompiled": false
+    },
+    "BridgeExist": {
+      "lean_sha256": "f949fd520faf6d05d11300b85f654a4237458adab405c173fb9e70a3c1e1ea9e",
+      "olean_sha256": "dabb0d394431ac5e608ecfef207f446d7c8afec89ade4e202366411e3e43295e",
+      "recompiled": false
+    },
+    "BridgePfaffian": {
+      "lean_sha256": "026a5ff561ce459a717d7e6610cb30728dc3c6595d7d5a21dfcd1afd8eb18062",
+      "olean_sha256": "49f2e80449698440c17959ce6259fa0fee8f81e8e34e8cc51c10a7ed21dd2003",
+      "recompiled": false
+    },
+    "FocusInterblock": {
+      "lean_sha256": "d19244cef9ef5a790152b58134ea3dd58bbcbed8e59448cd37ddf849b12482a9",
+      "olean_sha256": "8b362fae0b3d02be27959fde3b026ebef41771479e8b9444bab4f9fb6b7f2a1d",
+      "recompiled": false
+    },
+    "FocusR2Existence": {
+      "lean_sha256": "27a924f150fb6fa930c235d10764553415edbfa85a969c98b7978faf62027a15",
+      "olean_sha256": "ccee1619e9212e33551de67828f57782374882097604de629a92b6966b55aabf",
+      "recompiled": false
+    },
+    "FocusR2Isolation": {
+      "lean_sha256": "61d496b33429c2c38632b086eef1ca416476bb2adc69a6ec3abace197923ced2",
+      "olean_sha256": "325cd89e8cda44b9b93c023617e30439b8a009f53bab91c3dae605298cc2526d",
+      "recompiled": false
+    },
+    "FocusR2Matrix": {
+      "lean_sha256": "8592518b0e25d2c0ff38c025b07e5f9004203dd3a81a6e68231903c006c815f7",
+      "olean_sha256": "e18aee107033a5c70abe7c89aa15cbbae66de6619a865f2e58afe3880b4625fe",
+      "recompiled": false
+    },
+    "FocusR2Swap": {
+      "lean_sha256": "691285f0c3803184cb16df370e7828942fdde63f87f0a2d421d94e753511e16f",
+      "olean_sha256": "71432bdd39fcb2e52e3f527f8e36865452599719c6d6433271de2580d97bcf34",
+      "recompiled": false
+    },
+    "FocusR3Alternation": {
+      "lean_sha256": "573e5a74beee2bc489a9144d8fa87185220b6bddeb3ab9f4f3486d4be66ae002",
+      "olean_sha256": "2c05e803d0da5816ffeee07346cf000c9b7f7f75e82e884e4d95c34c129a4458",
+      "recompiled": false
+    },
+    "FocusR3Count": {
+      "lean_sha256": "b9b2912bd966567fd6288ce54e384fe7621fa155fffc0d1dc9d8d95c65a3e292",
+      "olean_sha256": "f55d56237a7322795b90a7015a75ee1a347c913f42c6ce0615a59805019335c9",
+      "recompiled": false
+    },
+    "FocusR3Factors": {
+      "lean_sha256": "0a3a625360decd547d3274cfe437bfe64d000b6949aee15ba3c53ff48854fa19",
+      "olean_sha256": "d2a34c515df6deed0ce6a60b744706a049dd18ac1a3290af68fbd270f28e8f99",
+      "recompiled": false
+    },
+    "FocusR3LowerBound": {
+      "lean_sha256": "a66851301adb50ef86049f1d2ab136e0c1990d6107fb6ae192f4959d2a70c00d",
+      "olean_sha256": "1c9ee229362616577948c1f46382e919f4f03fb70c7ba77a3917dc76369fe292",
+      "recompiled": false
+    },
+    "FocusR3MatrixBound": {
+      "lean_sha256": "f0640c836fd09ea3ee47e54e24b035f5cf46c4d901f734a375afe569824bcf6e",
+      "olean_sha256": "9b95b7a2ba38c63dc50ec2c4b800fc6bf84ccbc5041ce202b4829006735d41d3",
+      "recompiled": false
+    },
+    "FocusR3Witness": {
+      "lean_sha256": "34becb657b9d431a841f498a5ff808b603465980d5815f4cf1bf5ededb489ae1",
+      "olean_sha256": "28334b5dc07125878dcb06826dcd49db27fe227100808508f53f8fc9056c1b31",
+      "recompiled": false
+    },
+    "OrderBridge": {
+      "lean_sha256": "c7e61f5c4ebed5d0b7b5e7266eb9cb9729e8c108f8764105fad6f886d73a0d55",
+      "olean_sha256": "7f400ae9df06c0aff43dd1ac1e6160d210329e2ca5b8717c77bb79a754f9017d",
+      "recompiled": false
+    },
+    "PfaffianSpecialization": {
+      "lean_sha256": "c77c226e38161be00facbdc1476265f0d74f242bf6c159b5c67329bf1a62c678",
+      "olean_sha256": "f418a77ac6c72571ea8ae70e29cf385e2dc06fe0d54282bacc11de130ec7aec2",
+      "recompiled": false
+    },
+    "PlusTwo": {
+      "lean_sha256": "ec04b7ce29a03d5946f2bb47aa02b52303ada00bac9bd5443a93666fcb63767b",
+      "olean_sha256": "11472236d0118962c11d12acb232b15b6f8c5246eaab7641046993110b4a92c3",
+      "recompiled": false
+    },
+    "PlusTwoFull": {
+      "lean_sha256": "32db8e9ceaeabcad984b358ad30186ccdb181a9a2979f7101052ec6098dd7b5d",
+      "olean_sha256": "bbf85106841bff7f18a6c15d642fe9f6f112e78813f71d9c595e284dafe7d18c",
+      "recompiled": false
+    },
+    "PlusTwoSolution": {
+      "lean_sha256": "0b0bc01f26a942e40096f3f268dea28ff0753bd4174c3205641006d73cc8edfb",
+      "olean_sha256": "7a263320f16474e06ba0f3a6599e7ee9c08600391c7a78a03523faf191f8bb11",
+      "recompiled": false
+    },
+    "Round2Pfaffian": {
+      "lean_sha256": "0e8f96a2585e7e4212495214cfe89dd44f0b6e123e34a893296be95555780f25",
+      "olean_sha256": "110f8c09360823b781a6356ab0bb31e8efba6b3a6d5e9d5048b32673cc0e878d",
+      "recompiled": false
+    },
+    "ChallengeCore": {
+      "lean_sha256": "6e0af66e9277656f299ad238f994cae2cf52ba8420834d1d26b5bf8a14e22a47",
+      "olean_sha256": "ef064a99f14a6ab1574b9e3a55df7935bcba7e2009bbdf9b63bf69af350095c7",
+      "recompiled": true
+    },
+    "BridgeCore": {
+      "lean_sha256": "2161b249568412bcd59ad5c658d91a0a08bd4a8ee87656e7544cefab8c68727b",
+      "olean_sha256": "f8c3bb43cfb02affba4390717b5964d22665504952e88f1cd96c1ad3a948abe1",
+      "recompiled": true
+    },
+    "BridgeEquiv": {
+      "lean_sha256": "75e2d958f861d0fb5fef8699933afe789cced488a4c6bd0ad7ea878e0ab19492",
+      "olean_sha256": "aeb503406e79e68adcbbe4f6253c7642e9f2084a4247affaf9a900368f4980b9",
+      "recompiled": true
+    },
+    "R6Solution": {
+      "lean_sha256": "5c7e4002621ee8a0e9e67a218b1a505ab24eba712847a7d66bc21d10a8b8cfc4",
+      "olean_sha256": "064a654e64c9ae9d24d1aa105fbae863ac6218734de4a4b3a3c7293cc794ddcd",
+      "recompiled": true
+    }
+  },
+  "axioms_stdout": "Disc005uPlusTwoChallenge.pf_ord_plus_two (m k : \u2115) (hm : 2 \u2264 m) (orders : Fin k \u2192 Equiv.Perm (Fin (4 * m)))\n  (weights : Fin k \u2192 \u211a) (h : Disc005uPlusTwoChallenge.SignRepresents orders weights) :\n  (4 * m).choose (2 * m) + 4 \u2264 2 * k\n'Disc005uPlusTwoChallenge.pf_ord_plus_two' depends on axioms: [propext, Classical.choice, Quot.sound]\nDisc005uPlusTwoFull.pf_ord_plus_two {m k : \u2115} (hm : 2 \u2264 m) (orders : Fin k \u2192 Equiv.Perm (FocusR3Count.Vertex m))\n  (weights : Fin k \u2192 \u211a) (identity : Disc005uOrderBridge.Represents orders weights) : (4 * m).choose (2 * m) + 4 \u2264 2 * k\n'Disc005uPlusTwoFull.pf_ord_plus_two' depends on axioms: [propext, Classical.choice, Quot.sound]\nDisc005uOrderBridge.represents_universal {m k : \u2115} (orders : Fin k \u2192 Equiv.Perm (FocusR3Count.Vertex m))\n  (weights : Fin k \u2192 \u211a) (identity : Disc005uOrderBridge.Represents orders weights) : FocusR3LowerBound.Universal orders\n'Disc005uOrderBridge.represents_universal' depends on axioms: [propext, Classical.choice, Quot.sound]\nDisc005uOrderBridge.represents_lower_bound_doubled {m k : \u2115} (orders : Fin k \u2192 Equiv.Perm (FocusR3Count.Vertex m))\n  (weights : Fin k \u2192 \u211a) (identity : Disc005uOrderBridge.Represents orders weights) : (4 * m).choose (2 * m) \u2264 2 * k\n'Disc005uOrderBridge.represents_lower_bound_doubled' depends on axioms: [propext, Classical.choice, Quot.sound]\nDISC005UChallenge.universal_lower_bound_doubled (m k : \u2115) (orders : Fin k \u2192 Equiv.Perm (Fin (4 * m)))\n  (universal : DISC005UChallenge.Universal m k orders) : (4 * m).choose (2 * m) \u2264 2 * k\n'DISC005UChallenge.universal_lower_bound_doubled' depends on axioms: [propext, Classical.choice, Quot.sound]\nDISC005UChallenge.r5_lower_bound (m k : \u2115) (orders : Fin k \u2192 Equiv.Perm (Fin (4 * m)))\n  (universal : DISC005UChallenge.Universal m k orders) : 3 ^ m \u2264 k\n'DISC005UChallenge.r5_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nDISC005UChallenge.every_yes_has_hitting_order (m : \u2115) (G R : SimpleGraph (Fin (4 * m))) (red_sub : R \u2264 G)\n  (yes : DISC005UChallenge.IsYes m G R) : \u2203 \u03c3, DISC005UChallenge.Hits m G R \u03c3\n'DISC005UChallenge.every_yes_has_hitting_order' depends on axioms: [propext, Classical.choice, Quot.sound]\nDISC005UBridge.universal_lower_bound_doubled (m k : \u2115) (orders : Fin k \u2192 Equiv.Perm (Fin (4 * m)))\n  (universal : DISC005UChallengeCore.Universal m k orders) : (4 * m).choose (2 * m) \u2264 2 * k\n'DISC005UBridge.universal_lower_bound_doubled' depends on axioms: [propext, Classical.choice, Quot.sound]\nbridge_matches_accepted_challenge_core : DISC005UChallengeCore.LowerBoundTarget\n'bridge_matches_accepted_challenge_core' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "leanchecker": {
+    "PlusTwoSolution": {
+      "exit": 0,
+      "seconds": 32.735
+    },
+    "R6Solution": {
+      "exit": 0,
+      "seconds": 32.343
+    },
+    "Audit": {
+      "exit": 0,
+      "seconds": 29.938
+    }
+  },
+  "negative_compile_controls": {
+    "NegAxiom": {
+      "exit": 0,
+      "expected_compile": true
+    },
+    "NegSorry": {
+      "exit": 0,
+      "expected_compile": true
+    },
+    "NegType": {
+      "exit": 1,
+      "expected_compile": false
+    }
+  },
+  "nanoda_verifications": [
+    {
+      "module": "PlusTwoSolution",
+      "targets": [
+        "Disc005uPlusTwoChallenge.pf_ord_plus_two"
+      ],
+      "export_bytes": 38502238,
+      "export_sha256": "aa5f0af7495020afa59b73a1fdd166f878ee6e166b38a86fe7a69d9355b08bae",
+      "export_seconds": 16.141,
+      "nanoda_exit": 0,
+      "nanoda_seconds": 3.406,
+      "expected_accept": true
+    },
+    {
+      "module": "R6Solution",
+      "targets": [
+        "DISC005UChallenge.universal_lower_bound_doubled",
+        "DISC005UChallenge.r5_lower_bound",
+        "DISC005UChallenge.every_yes_has_hitting_order"
+      ],
+      "export_bytes": 55522650,
+      "export_sha256": "1c52bf51f0d28ed182edbe9dee93defbe5f6308545980573c218f01e49883f9e",
+      "export_seconds": 19.937,
+      "nanoda_exit": 0,
+      "nanoda_seconds": 5.578,
+      "expected_accept": true
+    },
+    {
+      "module": "Audit",
+      "targets": [
+        "bridge_matches_accepted_challenge_core"
+      ],
+      "export_bytes": 38879142,
+      "export_sha256": "a44d929750eec912ab671a5a5df5aa6553d3c8c2c320869df0eb2edf1cf1ed89",
+      "export_seconds": 19.984,
+      "nanoda_exit": 0,
+      "nanoda_seconds": 3.25,
+      "expected_accept": true
+    },
+    {
+      "module": "NegAxiom",
+      "targets": [
+        "bad"
+      ],
+      "export_bytes": 1314,
+      "export_sha256": "a48be67aee30e46822788b0b7de459eeaf53feee1f84c8dadd4f683dfa7fc301",
+      "export_seconds": 3.485,
+      "nanoda_exit": 1,
+      "nanoda_seconds": 0.062,
+      "expected_accept": false
+    },
+    {
+      "module": "NegSorry",
+      "targets": [
+        "bad"
+      ],
+      "export_bytes": 571299,
+      "export_sha256": "528bcec2dc1eba8d9b768ab87cccc7e3a48853edd494573159c9982f3a70e41d",
+      "export_seconds": 3.422,
+      "nanoda_exit": 1,
+      "nanoda_seconds": 0.047,
+      "expected_accept": false
+    }
+  ],
+  "tool_sha256": {
+    "lean.exe": "ab2545b2704f9d7845aa2bb1f410c6a7f28f04eb85e3708b4e82a4376b5e7fbb",
+    "leanchecker.exe": "a50770a8e668216d4a7640b4e9f047b8793c0aa8ce637e2050caa340c08d9767",
+    "lean4export.exe": "4932d14990ae1be6df19c51e214532b80de13f1f3f488e85065e437d1d60c90f",
+    "nanoda_bin.exe": "9868b0bf3b012d42e09bab03680d654c8cc05f4a1685a6e50ef2f7f35833204a"
+  }
+}

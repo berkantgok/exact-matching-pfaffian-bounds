@@ -1,0 +1,52 @@
+{
+  "manifest_sha256": null,
+  "manifest_files_verified": null,
+  "pb_count_pairs_checked_m1_to32": 24496,
+  "pb_mismatches": 0,
+  "variant_first_nonunique": [
+    3,
+    4,
+    0,
+    [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  ],
+  "filtration_dimensions": {
+    "all_edges": [
+      1,
+      21,
+      91,
+      105
+    ],
+    "Eprime": [
+      1,
+      21,
+      91,
+      105
+    ]
+  },
+  "smith_mod16_diagonal": {
+    "1": 1,
+    "2": 20,
+    "4": 70,
+    "8": 14
+  },
+  "smith_repeated_row_negative_control": {
+    "1": 1
+  },
+  "fam53_positive_column_range": [
+    40,
+    32676
+  ],
+  "fam49_exact_blocks_checked": 105,
+  "fam49_local_colorings_checked": 81,
+  "fam49_equality_signs_checked": 5145,
+  "seconds": 1.753
+}

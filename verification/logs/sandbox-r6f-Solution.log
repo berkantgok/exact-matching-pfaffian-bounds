@@ -1,0 +1,96 @@
+Building ChallengeR5
+[landrun:warn] 2026/11/28 12:44:47 kernel supports Landlock ABI v7, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
+⚠ [1373/1374] Replayed Challenge
+warning: Spec/Challenge.lean:68:8: declaration uses `sorry`
+⚠ [1374/1374] Replayed ChallengeR5
+warning: Spec/ChallengeR5.lean:19:8: declaration uses `sorry`
+warning: Spec/ChallengeR5.lean:24:8: declaration uses `sorry`
+Build completed successfully (1374 jobs).
+Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, DISC005UChallenge.universal_lower_bound_doubled, DISC005UChallenge.r5_lower_bound, DISC005UChallenge.every_yes_has_hitting_order, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from ChallengeR5
+Building Solution
+[landrun:warn] 2026/11/28 12:45:00 kernel supports Landlock ABI v7, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
+⚠ [1373/1390] Built ChallengeCore (1.6s)
+warning: Spec/ChallengeCore.lean:55:8: declaration uses `sorry`
+ℹ [1374/1390] Built FocusR3Count (2.2s)
+info: R6/FocusR3Count.lean:67:0: 'FocusR3Count.balanced_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3Count.lean:68:0: 'FocusR3Count.alternating_cover_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3Count.lean:79:0: 'FocusR3Count.middle_choose_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1375/1390] Built Round2Pfaffian (6.9s)
+info: R6/Round2Pfaffian.lean:108:0: 'Round2Pfaffian.crossing_exists_unique' depends on axioms: [propext, Quot.sound]
+info: R6/Round2Pfaffian.lean:109:0: 'Round2Pfaffian.witness_cover_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/Round2Pfaffian.lean:110:0: 'Round2Pfaffian.witness_cover_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1376/1390] Built FocusInterblock (2.7s)
+info: R6/FocusInterblock.lean:26:0: 'FocusLeanReferee.crossing_parity' depends on axioms: [propext, Quot.sound]
+info: R6/FocusInterblock.lean:101:0: 'FocusLeanReferee.two_block_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusInterblock.lean:102:0: 'FocusLeanReferee.endpoint_comparisons_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusInterblock.lean:103:0: 'FocusLeanReferee.betweenCount_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1377/1390] Built FocusR2Swap (2.5s)
+info: R6/FocusR2Swap.lean:168:0: 'FocusR2Swap.adjacent_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR2Swap.lean:169:0: 'FocusR2Swap.crossCount_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR2Swap.lean:170:0: 'FocusR2Swap.adjacent_swap_crossSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR2Swap.lean:264:0: 'FocusR2Swap.slotEquiv' depends on axioms: [propext]
+info: R6/FocusR2Swap.lean:265:0: 'FocusR2Swap.same_edge_iff_partner' depends on axioms: [propext, Quot.sound]
+info: R6/FocusR2Swap.lean:266:0: 'FocusR2Swap.adjacent_swap_matchingSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1378/1390] Built FocusR2Isolation (1.0s)
+info: R6/FocusR2Isolation.lean:108:0: 'FocusR2Isolation.swap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR2Isolation.lean:109:0: 'FocusR2Isolation.isolate_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1379/1390] Built FocusR2Matrix (4.8s)
+info: R6/FocusR2Matrix.lean:118:0: 'FocusR2Matrix.sign_eq_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR2Matrix.lean:293:0: 'FocusR2Matrix.canonicalPairingEquivMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR2Matrix.lean:430:0: 'FocusR2Matrix.graphMatrix_skew' depends on axioms: [propext]
+info: R6/FocusR2Matrix.lean:431:0: 'FocusR2Matrix.matrixPfaffian_eq_graphPfaffian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR2Matrix.lean:432:0: 'FocusR2Matrix.matrixPfaffian_eq_involutionGraphPfaffian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR2Matrix.lean:433:0: 'FocusR2Matrix.alternatingMatrixPfaffian_eq_involutionGraphPfaffian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [1380/1390] Built FocusR2Existence (1.9s)
+info: R6/FocusR2Existence.lean:100:0: 'FocusR2Existence.exists_detecting_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR2Existence.lean:123:0: 'FocusR2Existence.graph_yes_has_detecting_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1381/1390] Built FocusR3Factors (2.1s)
+info: R6/FocusR3Factors.lean:57:0: 'FocusR3Factors.product_eq_X_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1382/1390] Built FocusR3Alternation (3.2s)
+info: R6/FocusR3Alternation.lean:287:0: 'FocusR3Alternation.directed_cross_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3Alternation.lean:288:0: 'FocusR3Alternation.sign_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3Alternation.lean:289:0: 'FocusR3Alternation.bipartite_zero_of_same_side_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3Alternation.lean:290:0: 'FocusR3Alternation.alternate_of_bipartite_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3Alternation.lean:291:0: 'FocusR3Alternation.matching_sign_eq_matrix_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3Alternation.lean:292:0: 'FocusR3Alternation.bipartiteExpansion_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3Alternation.lean:293:0: 'FocusR3Alternation.matrixPfaffian_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1383/1390] Built FocusR3Witness (1.9s)
+info: R6/FocusR3Witness.lean:104:0: 'FocusR3Witness.exists_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3Witness.lean:105:0: 'FocusR3Witness.red_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3Witness.lean:106:0: 'FocusR3Witness.exists_colored_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1384/1390] Built FocusR3LowerBound (1.9s)
+info: R6/FocusR3LowerBound.lean:81:0: 'FocusR3LowerBound.witness_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3LowerBound.lean:82:0: 'FocusR3LowerBound.universal_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3LowerBound.lean:83:0: 'FocusR3LowerBound.universal_lower_bound_doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1385/1390] Built BridgeCore (2.5s)
+info: Bridge/BridgeCore.lean:381:0: 'DISC005UBridge.universal_lower_bound_doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bridge/BridgeCore.lean:382:0: 'DISC005UBridge.r5_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1386/1390] Built FocusR3MatrixBound (2.0s)
+info: R6/FocusR3MatrixBound.lean:103:0: 'FocusR3MatrixBound.witness_matrix_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3MatrixBound.lean:104:0: 'FocusR3MatrixBound.matrix_universal_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: R6/FocusR3MatrixBound.lean:105:0: 'FocusR3MatrixBound.matrix_universal_lower_bound_doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1387/1390] Built BridgePfaffian (3.7s)
+info: Bridge/BridgePfaffian.lean:470:0: 'DISC005UPfaffian.fullSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bridge/BridgePfaffian.lean:471:0: 'DISC005UPfaffian.hits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1388/1390] Built BridgeEquiv (2.3s)
+info: Bridge/BridgeEquiv.lean:206:0: 'DISC005UEquiv.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bridge/BridgeEquiv.lean:207:0: 'DISC005UEquiv.lower_bound_via_r6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bridge/BridgeEquiv.lean:208:0: 'DISC005UEquiv.r6_via_challenge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1389/1390] Built BridgeExist (2.5s)
+info: Bridge/BridgeExist.lean:330:0: 'DISC005UExist.exists_order_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bridge/BridgeExist.lean:331:0: 'DISC005UExist.every_yes_has_hitting_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bridge/BridgeExist.lean:332:0: 'DISC005UExist.universal_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1390/1390] Built Solution (2.2s)
+info: Sol/Solution.lean:163:0: 'DISC005UChallenge.universal_lower_bound_doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sol/Solution.lean:164:0: 'DISC005UChallenge.r5_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sol/Solution.lean:165:0: 'DISC005UChallenge.every_yes_has_hitting_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1390 jobs).
+[landrun:warn] 2026/11/28 12:45:41 kernel supports Landlock ABI v7, so these default restrictions are not enforced: pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10)
+Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, DISC005UChallenge.universal_lower_bound_doubled, DISC005UChallenge.r5_lower_bound, DISC005UChallenge.every_yes_has_hitting_order, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from Solution
+Running nanoda kernel on solution
+Nanoda kernel accepts the solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!

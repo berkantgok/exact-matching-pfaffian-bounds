@@ -1,0 +1,511 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\ZX}{\mathbb{Z}[X]}
+\newcommand{\pford}{\operatorname{pf}_{\mathrm{ord}}}
+
+\title{A Binomial Lower Bound for Input-Oblivious Vertex-Ordering Pfaffian Tests for Exact Matching}
+\author{Ali Berkant G\"ok\\[2pt]\small Independent Researcher, T\"urkiye}
+\date{Preprint, 29 November 2026\thanks{Prepared with substantial assistance from AI systems (OpenAI Codex, Anthropic Claude Code, and Google Gemini), which are not authors; see the AI Use and Author Responsibility Statement. Not peer reviewed.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Exact Matching problem asks whether a simple graph with red and blue edges possesses a perfect matching with a prescribed number of red edges. While Mulmuley, Vazirani, and Vazirani placed Exact Matching in randomized polynomial time via algebraic isolation, its deterministic complexity on general graphs remains open. Here we define and analyze a restricted, input-oblivious algebraic test in which a list of vertex orderings is fixed in advance, each ordering induces a skew-symmetric matrix with entries $0$, $1$, and $X$ for absent, blue, and red edges in the upper triangle, and the list succeeds on a yes-instance if the coefficient of $X^m$ in the integer Pfaffian is nonzero for at least one ordering. On $n=4m$ labelled vertices with target $m$, let $T_m$ denote the minimum cardinality of a universal ordering list. Using balanced complete bipartite witnesses, we prove that every universal list of size $k$ satisfies $\binom{4m}{2m}\le 2k$, so $T_m\ge \binom{4m}{2m}/2=\Theta(16^m/\sqrt{m})=\Theta(2^n/\sqrt{n})$ and in particular $T_m\ge 3^m$. Conversely, we prove by an adjacent-swap isolation argument that every yes-instance is hit by at least one ordering, and by rational row-space reduction that $T_m\le \pford(K_{4m})\le (4m-1)!!$, where $\pford(K_{4m})$ restricts Norine's Pfaffian number to transitive tournaments induced by vertex orderings. For $m\ge 2$, exact representation is strictly harder at the counting threshold: $\pford(K_{4m})\ge \binom{4m}{2m}/2+2$. On small vertex counts, $T_1=\pford(K_4)=3$, whereas on eight vertices ($m=2$) we establish $35\le T_2\le 49$: an explicit positive-weight integer certificate gives $T_2\le 53$ across arbitrary nonempty matching subsets, while a graph-realizable pseudo-Boolean unsatisfiability proof certified twice with \texttt{VeriPB}~3.0.2 improves the bound to $T_2\le 49$. We also derive a star-gauge $2$-adic polynomial expansion and finite incidence ranks agreeing with the independently computed Smith normal form on eight vertices, a strengthened edge-degree parity criterion, and a $4$-inequality bijective pseudo-Boolean matching encoding. The general binomial lower bound, its $3^m$ corollary, universal existence, and the $+2$ threshold refinement are formalized without open hypotheses in Lean~4 with Mathlib and verified in an independent Rust kernel (\texttt{nanoda}).
+\end{abstract}
+
+\section{Introduction}
+
+Exact Matching (EM), introduced by Papadimitriou and Yannakakis~\cite{PY82}, takes a simple graph $G$ whose edges are partitioned into red and blue classes together with a target integer $r$, and asks whether $G$ contains a perfect matching with exactly $r$ red edges. Mulmuley, Vazirani, and Vazirani~\cite{MVV87} gave a randomized $\mathsf{RNC}$ algorithm by assigning random integer powers to edges in the Tutte/Pfaffian matrix. Deterministic polynomial-time algorithms are known for specialized graph classes---notably complete and complete bipartite graphs, where EM is deterministically logspace-equivalent to Perfect Matching~\cite{GKMT17}---whereas deterministic polynomial time on general graphs remains a prominent open question~\cite{ESW22,Seb26,SY25}. A recent preprint~\cite{Du26} claims an input-dependent $O(n^6)$ bipartite algorithm whose accompanying Lean formalization reduces to eight explicit hypotheses; at the time of writing we are unaware of peer-reviewed verification, and nothing in our work relies upon it.
+
+Rather than studying general algorithms for EM, we isolate and analyze a newly defined, input-oblivious Pfaffian test. Fix a vertex set $V$ of size $4m$ and target $r=m$. Before seeing the input graph, one commits to a finite list of vertex orderings $\sigma_1,\dots,\sigma_k$. Each ordering orients edges from earlier to later positions and assigns univariate weight $1$ to blue edges and $X$ to red edges above the diagonal. Because Pfaffian signs depend on chord crossings along the chosen vertex order, distinct orderings produce distinct sign patterns on the set of accepted perfect matchings $\Acc(G,R)$. One asks for the minimum size $T_m$ of a list whose univariate Pfaffians never vanish simultaneously on any yes-instance. In our documented literature search (Section~\ref{sec:related}) we found no prior paper proposing this fixed-ordering scheme; $T_m$ is studied here as an extremal combinatorial-algebraic parameter delineating the cost of oblivious univariate orientation diversification.
+
+\paragraph{Summary of contributions.} Fix $V=\{0,\dots,4m-1\}$ and red target $m$.
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Binomial lower bound (Theorem~\ref{thm:lower}, Corollary~\ref{cor:3m}).} Every universal list of $k$ orderings satisfies $\binom{4m}{2m}\le 2k$, yielding $T_m\ge \binom{4m}{2m}/2=\Theta(16^m/\sqrt{m})$ and $T_m\ge 3^m$ for all $m\ge 0$. Because our witnesses are balanced complete bipartite graphs (on which EM itself is deterministically easy~\cite{GKMT17}), the barrier applies specifically to the input-oblivious Pfaffian test rather than to EM complexity.
+\item \textbf{Existence and rational rank upper bound (Theorem~\ref{thm:exist}, Proposition~\ref{prop:pf}).} Every yes-instance is hit by at least one ordering among $2^{2m}$ adjacent-swap perturbations of a canonical pairing order, and the all-ones vector lies in the rational row space of the $(4m)!\times (4m-1)!!$ crossing-sign matrix, giving $T_m\le \pford(K_{4m})\le (4m-1)!!$.
+\item \textbf{Threshold separation for exact representation (Theorem~\ref{thm:plus}).} Defining $\pford(K_{4m})$ as the minimum number of vertex-ordering orientations whose signed Pfaffians have a rational linear combination equal to the unsigned perfect matching polynomial of $K_{4m}$, we prove $\pford(K_{4m})\ge \binom{4m}{2m}/2+2$ for every $m\ge 2$.
+\item \textbf{Structural algebra of matching-sign matrices (Section~\ref{sec:structure}).} On $K_{2q}$, the all-orders sign matrix has full rational column rank $(2q-1)!!$, and its entries factor into a global permutation sign, an identity crossing sign, and an edge-inversion character. Fixing vertex $0$ at position $0$ yields an exact degree-$(2m-1)$ integer polynomial expansion weighted by $(-2)^r$ ($0\le r\le 2m-1$), with finite incidence ranks agreeing with the independently computed Smith normal form $[1^1,2^{20},4^{70},8^{14}]$ on $K_8$ via cumulative $\mathbb{F}_2$-ranks $(1,21,91,105)$ and forcing at least $13$ integer pair-degree syzygies on every $35$-order $K_8$ candidate. We also establish a strengthened mod-$2$ cycle-space criterion for constant vertex-star edge parity.
+\item \textbf{Eight-vertex bounds $35\le T_2\le 49$ and a four-inequality PB encoding (Section~\ref{sec:small}).} For $m=1$, $T_1=\pford(K_4)=3$. For $m=2$, positive integer Farkas weights certify $T_2\le 53$ over arbitrary nonempty matching subsets (improving the initial $54$-order bound), whereas incorporating graph realizability via pseudo-Boolean constraints solved by \texttt{SoPlex}-enabled \texttt{RoundingSat} and independently verified twice by \texttt{VeriPB}~3.0.2 certifies $T_2\le 49$. Complementarily, counterexample-guided search has accumulated $732$ validated graph-realizable witness supports refuting concrete $35$-order candidates, and we prove a $4$-inequality bijective pseudo-Boolean matching-acceptance encoding reducing $K_8$ separator size from $476$ variables and $1{,}500$ linking constraints to $266$ variables ($-44.1\%$) and $450$ constraints ($-70.0\%$).
+\item \textbf{Multi-tool formal verification (Section~\ref{sec:formal}).} Theorems~\ref{thm:lower}, \ref{thm:exist}, and~\ref{thm:plus} and Corollary~\ref{cor:3m} are proved without \texttt{sorry} or custom axioms in Lean~4.29.1 against Mathlib, checked under WSL2 Landlock sandboxing via \texttt{Comparator}, and re-verified in the independent Rust typechecker \texttt{nanoda}.
+\end{enumerate}
+
+\section{Related Work and Scope Comparison}\label{sec:related}
+
+\paragraph{Exact Pfaffian representations and Norine's Pfaffian number.}
+Norine~\cite{Nor09} (building on crossing-number sign machinery~\cite{Nor08}; see also Miranda and Lucchesi~\cite{ML11}) defined a graph $G$ to be $k$-Pfaffian if its unsigned perfect matching polynomial is a real linear combination of Pfaffians of $k$ orientations of $G$, and introduced the Pfaffian number $\operatorname{pf}(G)$ as the minimum such $k$. Loebl and Masbaum~\cite{LM11} established the optimality of the $4^g$ Arf-invariant Pfaffian expansion for the even-subgraph (Ising) polynomial on genus-$g$ surface graphs. Recently, Junchaya, Miranda, and Lucchesi~\cite{JML26} formulated $\operatorname{pf}(G)$ via the orientation signature system $Sx=\mathbf{1}$ and proved $\operatorname{pf}(K_{2n})=\Omega(n\log n)$ and $\operatorname{pf}(K_{3,3})=\operatorname{pf}(K_{4,4})=4$, while Pant and Singh~\cite{PS26exp} proved the exponential lower bound $\operatorname{pf}(K_{2n}),\operatorname{pf}(K_{n,n})\ge \lceil (8/3)^{\lfloor n/3\rfloor}\rceil$, exhibited odd Pfaffian numbers such as $\operatorname{pf}(K_{3,3}\sqcup K_{3,3})=13$~\cite{PS26odd}, and studied randomized recognition of $1$-Pfaffian graphs~\cite{PS26rec}.
+
+\paragraph{Symbolic Pfaffian and parity-classification barriers.}
+In parallel, the symbolic Pfaffian method replaces scalar orientations by $\mathbb{F}_2$-valued algebraic labels~\cite{JLM26}. As highlighted in~\cite{JML26,JLM26}, foundational lower bounds for generalized Kasteleyn representations and sign-function complexity go back to Babenko and Vyalyi~\cite{BV17}, who proved exponential coefficient lower bounds for linear classification of permutation parity and related permanent barriers, and to Vyalyi~\cite{Vya21}, who linked symbolic Pfaffian complexity to generalized decision trees and deterministic $\mathsf{XOR}$ communication complexity. We compared the full Russian-language texts of~\cite{BV17,Vya21} with our setting. Those results bound the size of sign-classifying labelings: the dimension of $\mathbb{F}_2$ or symbolic labels, integer coefficient size, and decision-tree or $\mathsf{XOR}$-communication cost of the matching-sign function on $K_{2n}$. They do not bound the number of orientations, and they do not treat vertex-ordering orientations, input-oblivious ordering lists, or a prescribed coefficient $[X^m]$. We found no statement in them equivalent to, or implying, our bounds.
+
+\paragraph{Distinction between $\operatorname{pf}(G)$, $\pford(K_{4m})$, and $T_m$.}
+Our hitting parameter $T_m$ differs from $\operatorname{pf}(G)$ in three structural respects:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Universal quantification:} one fixed ordering list must succeed across all $2$-colored graphs on $4m$ vertices, rather than tailoring orientations to a single input graph $G$.
+\item \emph{Transitive-tournament restriction:} allowed orientations are restricted to acyclic transitive tournaments induced by vertex orderings.
+\item \emph{Disjunctive hitting vs.\ linear identity:} success requires only $[X^m]\Pf(A_{\sigma_i}(G,R))\ne 0$ for some $i$, rather than a fixed linear combination equaling $1$ on every matching.
+\end{enumerate}
+Consequently, bounds on $\operatorname{pf}(K_{4m})$ and $T_m$ are incomparable in general: $K_4$ is planar, so $\operatorname{pf}(K_4)=1$, whereas $T_1=\pford(K_4)=3$. Conversely, restricting $\operatorname{pf}(K_{4m})$ to order-induced tournaments yields $T_m\le \pford(K_{4m})$ (Proposition~\ref{prop:pf}), and by orientation inclusion $\operatorname{pf}(K_{4m})\le \pford(K_{4m})$, Pant and Singh's bound~\cite{PS26exp} implies $\pford(K_{4m})\ge \lceil (8/3)^{\lfloor 2m/3\rfloor}\rceil\approx 1.923^m$, which is exponentially smaller than Theorem~\ref{thm:lower}'s $\binom{4m}{2m}/2=\Theta(16^m/\sqrt{m})$. Classical Pfaffian condensation and chord-crossing identities~\cite{Knu96,Ful10}, skew-spectral bipartite identities~\cite{ABCLLS13}, extension-complexity barriers for exact matching polytopes~\cite{JSY23}, and permutation subsequence covering arrays~\cite{Yus20} (which constrain $k$-tuple orderings without chord-crossing cancellation) provide related background without defining $T_m$ or $\pford(K_{4m})$ in the bounded primary searches we executed; we therefore treat our extremal bounds as candidate-new with publication priority remaining uncertain pending broader expert review.
+
+\paragraph{Novelty assessment and its scope.}
+The parameter $\pford(K_{4m})$ is not a new notion. It is Norine's Pfaffian number $\operatorname{pf}(K_{4m})$~\cite{Nor09} restricted to the $(4m)!$ orientations induced by vertex orderings. Known lower bounds on $\operatorname{pf}(K_{2n})$, namely $\Omega(n\log n)$~\cite{JML26} and $\lceil(8/3)^{\lfloor n/3\rfloor}\rceil$~\cite{PS26exp}, therefore transfer to $\pford$, but they are exponentially weaker than Theorem~\ref{thm:lower} and do not transfer to $T_m$. The fact that an adjacent transposition flips crossing signs is classical~\cite{Knu96,Ful10,Nor08}. We use it in a new way, through the balanced-cut involution and the fiber-sum integrality argument. We found no published value or bound for $\pford(K_8)$ or $T_2$, and no published value of $\operatorname{pf}(K_8)$. Our literature search was completed on 29 November 2026 and is documented in the supplementary search log. In it we did not find the parameter $T_m$, the bound $T_m\ge\binom{4m}{2m}/2$, the bound $\pford(K_{4m})\ge\binom{4m}{2m}/2+2$, or the eight-vertex bounds. To the best of our knowledge these results are new, but we claim no priority beyond this documented search. In particular, the literature on hitting sets for polynomial identity testing was not searched exhaustively. Machine-checked correctness of a result says nothing about its novelty.
+
+\section{Formal Problem Definition}\label{sec:model}
+
+Fix an integer $m\ge 0$ and vertex set $V_m=\{0,1,\dots,4m-1\}$. A \emph{colored graph instance} on $V_m$ is a pair $(G,R)$, where $G=(V_m,E)$ is a simple undirected graph and $R\subseteq E$ is the set of \emph{red} edges (with $E\setminus R$ the \emph{blue} edges). Let $\mathcal{M}(G)$ denote the set of perfect matchings of $G$ (each consisting of $2m$ vertex-disjoint edges; for $m=0$, $\mathcal{M}(G)=\{\emptyset\}$), and let
+\[
+\Acc_m(G,R)=\{M\in\mathcal{M}(G) : |M\cap R|=m\}
+\]
+be the set of \emph{accepted} perfect matchings. We call $(G,R)$ a \emph{yes-instance} if $\Acc_m(G,R)\ne\emptyset$.
+
+A \emph{vertex ordering} is a bijection $\sigma:\{0,\dots,4m-1\}\to V_m$, interpreted in the \emph{position-to-vertex} convention: position $p$ holds vertex $\sigma(p)$. Given $(G,R)$ and $\sigma$, define the position-indexed $4m\times 4m$ skew-symmetric matrix $A_\sigma(G,R)$ over $\ZX$ by setting, for $0\le p<q<4m$,
+\[
+A_\sigma(G,R)_{p,q}=\begin{cases}
+0,& \{\sigma(p),\sigma(q)\}\notin E,\\
+1,& \{\sigma(p),\sigma(q)\}\in E\setminus R,\\
+X,& \{\sigma(p),\sigma(q)\}\in R,
+\end{cases}
+\qquad A_\sigma(G,R)_{q,p}=-A_\sigma(G,R)_{p,q},
+\]
+and $A_\sigma(G,R)_{p,p}=0$. For any perfect matching $M\in\mathcal{M}(K_{4m})$, write each edge $e=\{u,v\}\in M$ as an ordered position chord $(a_e,b_e)=(\min\{\sigma^{-1}(u),\sigma^{-1}(v)\},\max\{\sigma^{-1}(u),\sigma^{-1}(v)\})$, and define the crossing sign $\sgn_\sigma(M)=(-1)^{c_\sigma(M)}$, where $c_\sigma(M)$ is the number of unordered pairs $\{e,f\}\subseteq M$ whose chords interleave ($a_e<a_f<b_e<b_f$ or $a_f<a_e<b_f<b_e$). By the standard Pfaffian expansion,
+\begin{equation}\label{eq:expansion}
+\Pf(A_\sigma(G,R))=\sum_{M\in\mathcal{M}(G)}\sgn_\sigma(M)\,X^{|M\cap R|},
+\qquad
+[X^m]\Pf(A_\sigma(G,R))=\sum_{M\in\Acc_m(G,R)}\sgn_\sigma(M).
+\end{equation}
+We say that $\sigma$ \emph{hits} $(G,R)$ if $[X^m]\Pf(A_\sigma(G,R))\ne 0$. An input-oblivious list $(\sigma_1,\dots,\sigma_k)$ is \emph{universal} if for every yes-instance $(G,R)$ on $V_m$, some $\sigma_i$ hits $(G,R)$. Let $T_m$ be the minimum $k$ for which a universal list exists. Note that both cyclic rotation and reversal of positions preserve chord crossings on the circle identically ($\sgn_\sigma(M)$ is multiplied by $+1$), so $[X^m]\Pf(A_\sigma(G,R))$ depends only on the dihedral equivalence class of $\sigma$ among the $(4m)!/|D_{4m}|=(4m-1)!/2$ circular classes (for $m\ge 1$).
+
+\section{General Bounds: Binomial Threshold, Existence, and \texorpdfstring{$+2$}{+2} Separation}\label{sec:main}
+
+\subsection{The binomial lower bound}
+
+For $m\ge 1$ and each balanced subset $S\subseteq V_m$ with $|S|=2m$, let $G_S$ be the complete bipartite graph between $S$ and $\overline{S}=V_m\setminus S$. Choose a subset $C\subseteq S$ with $|C|=m$ and let $R_C$ be the set of edges of $G_S$ incident to $C$. Since $(2m)!>0$, $(G_S,R_C)$ has $(2m)!$ perfect matchings.
+
+\begin{lemma}[Common color factor]\label{lem:factor}
+Every perfect matching $M\in\mathcal{M}(G_S)$ satisfies $|M\cap R_C|=m$. Consequently $\Acc_m(G_S,R_C)=\mathcal{M}(G_S)\ne\emptyset$, and $[X^m]\Pf(A_\sigma(G_S,R_C))=\Pf(B_\sigma(S))$, where $B_\sigma(S)$ is the integer skew-symmetric matrix with $B_\sigma(S)_{p,q}=1$ for $p<q$ whenever $|\{\sigma(p),\sigma(q)\}\cap S|=1$, and $0$ otherwise.
+\end{lemma}
+\begin{proof}
+Because $G_S$ is bipartite between $S$ and $\overline{S}$ and $C\subseteq S$, every perfect matching $M$ matches each of the $m$ vertices of $C$ to a distinct vertex in $\overline{S}$, and no edge of $G_S$ has two endpoints in $C$. Hence $|M\cap R_C|=m$ for all $M\in\mathcal{M}(G_S)$. Substitution into~\eqref{eq:expansion} factors out $X^m$ and sets $X=1$ on $G_S$, which is $\Pf(B_\sigma(S))$.
+\end{proof}
+
+\begin{lemma}[Adjacent-same-side vanishing]\label{lem:alt}
+Let $U$ be any $2q\times 2q$ skew-symmetric matrix over $\mathbb{Z}$ partitioned into two vertex classes on positions $\{0,\dots,2q-1\}$ such that $U_{x,y}=1$ for $x<y$ in different classes and $U_{x,y}=0$ in the same class. If two adjacent positions $p$ and $p+1$ belong to the same class, then $\Pf(U)=0$.
+\end{lemma}
+\begin{proof}
+Let $\tau=(p\;p+1)$ and let $P$ be its permutation matrix ($\det P=-1$). For every pair $(x,y)$, $(PUP^{\mathsf T})_{x,y}=U_{\tau(x),\tau(y)}$. On $\{x,y\}=\{p,p+1\}$, both $U_{p,p+1}$ and $U_{p+1,p}$ are $0$ because $p$ and $p+1$ lie in the same class. For $\{x,y\}\ne\{p,p+1\}$, $\tau$ preserves both class membership and the relative inequality $\tau(x)<\tau(y)\iff x<y$, so $(PUP^{\mathsf T})_{x,y}=U_{x,y}$. Thus $PUP^{\mathsf T}=U$, and the congruence identity $\Pf(PUP^{\mathsf T})=\det(P)\Pf(U)=-\Pf(U)$ over $\mathbb{Z}$ forces $2\Pf(U)=0$, hence $\Pf(U)=0$.
+\end{proof}
+
+\begin{theorem}[Binomial lower bound]\label{thm:lower}
+For every $m\ge 0$ and every universal list $(\sigma_1,\dots,\sigma_k)$ on $V_m$, one has $\binom{4m}{2m}\le 2k$. Hence $T_m\ge \lceil\binom{4m}{2m}/2\rceil$, which equals $\binom{4m}{2m}/2$ for all $m\ge 1$.
+\end{theorem}
+\begin{proof}
+For $m=0$, the unique empty graph has $\Acc_0(G,\emptyset)=\{\emptyset\}$ and $\Pf([])=1$, so a universal list cannot be empty ($k\ge 1$), giving $1=\binom{0}{0}\le 2k$. Now let $m\ge 1$. For each of the $\binom{4m}{2m}$ balanced subsets $S\subseteq V_m$, $(G_S,R_C)$ is a yes-instance by Lemma~\ref{lem:factor}, so some $\sigma_i$ satisfies $\Pf(B_{\sigma_i}(S))\ne 0$. By Lemma~\ref{lem:alt}, $\sigma_i$ cannot place two vertices of $S$ or two vertices of $\overline{S}$ at adjacent positions. Hence membership in $S$ alternates strictly along positions $0,1,\dots,4m-1$, forcing $S$ to be either $\{\sigma_i(2r):0\le r<2m\}$ or $\{\sigma_i(2r+1):0\le r<2m\}$. Each ordering $\sigma_i$ therefore hits at most $2$ of the $\binom{4m}{2m}$ witnesses $(G_S,R_C)$, whence $\binom{4m}{2m}\le 2k$.
+\end{proof}
+
+\begin{corollary}\label{cor:3m}
+For every $m\ge 0$, $T_m\ge 3^m$.
+\end{corollary}
+\begin{proof}
+For $m=0$, $T_0\ge 1=3^0$. For $m\ge 1$, $\binom{4}{2}=6=2\cdot 3^1$, and for all $m\ge 1$, $\binom{4m+4}{2m+2}/\binom{4m}{2m}=\frac{(4m+4)(4m+3)(4m+2)(4m+1)}{(2m+2)^2(2m+1)^2}=\frac{4(4m+3)(4m+1)}{(2m+2)(2m+1)}>3$, so inductively $\binom{4m}{2m}\ge 2\cdot 3^m$.
+\end{proof}
+
+\subsection{Existence and rational row-basis upper bound}
+
+\begin{theorem}[Universal existence]\label{thm:exist}
+Every yes-instance $(G,R)$ on $V_m$ is hit by at least one vertex ordering. Consequently universal lists exist and $T_m\le (4m)!$.
+\end{theorem}
+\begin{proof}
+For $m=0$, $\Pf([])=1\ne 0$. Let $m\ge 1$ and write $c(\sigma)=\sum_{M\in\Acc_m(G,R)}\sgn_\sigma(M)$. If $\tau=(p\;p+1)$ swaps adjacent positions, then $\sgn_{\sigma\circ\tau}(M)=\sgn_\sigma(M)$ whenever $\{\sigma(p),\sigma(p+1)\}\in M$ (the two chords sharing endpoints $p,p+1$ do not exist; any other chord crosses $(p,p+1)$ iff it crosses $(p,p+1)$ after swapping), whereas $\sgn_{\sigma\circ\tau}(M)=-\sgn_\sigma(M)$ when $p$ and $p+1$ belong to distinct chords of $M$ (whose crossing status toggles by exactly $1$). Therefore
+\[
+c(\sigma)+c(\sigma\circ(p\;p+1))=2\sum_{\substack{M\in\Acc_m(G,R)\\ \{\sigma(p),\sigma(p+1)\}\in M}}\sgn_\sigma(M).
+\]
+Pick any $M_0\in\Acc_m(G,R)$ and choose $\sigma_0$ placing the $2m$ edges of $M_0$ in the $2m$ disjoint adjacent position pairs $(2r,2r+1)$ ($0\le r<2m$). Summing $c(\sigma_0\circ\tau_I)$ over the $2^{2m}$ products $\tau_I=\prod_{r\in I}(2r\;2r+1)$ ($I\subseteq\{0,\dots,2m-1\}$) isolates $M_0$:
+\[
+\sum_{I\subseteq\{0,\dots,2m-1\}} c(\sigma_0\circ\tau_I)=2^{2m}\,\sgn_{\sigma_0}(M_0)=\pm 2^{2m}\ne 0.
+\]
+Hence $c(\sigma_0\circ\tau_I)\ne 0$ for at least one $I$.
+\end{proof}
+
+\begin{definition}[Order-restricted Pfaffian number]
+On $K_{4m}$ with independent edge variables $(x_e)_{e\in E(K_{4m})}$, let $P_{K_{4m}}(x)=\sum_{M\in\mathcal{M}(K_{4m})}\prod_{e\in M}x_e$. For an ordering $\sigma$, let $\mathcal{A}_\sigma(x)$ have upper-triangular entries $x_{\{\sigma(p),\sigma(q)\}}$ ($p<q$). Define $\pford(K_{4m})$ as the least $k$ for which there exist orderings $\sigma_1,\dots,\sigma_k$ and scalars $a_1,\dots,a_k\in\mathbb{Q}$ satisfying $P_{K_{4m}}(x)=\sum_{i=1}^k a_i\,\Pf(\mathcal{A}_{\sigma_i}(x))$ identically in $\mathbb{Q}[(x_e)]$. (Because comparing monomial coefficients yields a rational linear system $\sum_{i=1}^k a_i\sgn_{\sigma_i}(M)=1$ for all $M\in\mathcal{M}(K_{4m})$, allowing $a_i\in\mathbb{R}$ gives the identical minimum $k$.)
+\end{definition}
+
+\begin{proposition}\label{prop:pf}
+For every $m\ge 0$, $\pford(K_{4m})$ is finite and
+\[
+T_m\le \pford(K_{4m})\le (4m-1)!!,
+\]
+with $(-1)!!=1$. In particular, $\pford(K_{4m})\ge \binom{4m}{2m}/2$ for all $m\ge 1$.
+\end{proposition}
+\begin{proof}
+Suppose $\sum_{i=1}^k a_i\sgn_{\sigma_i}(M)=1$ for every $M\in\mathcal{M}(K_{4m})$. For any yes-instance $(G,R)$, summing over $M\in\Acc_m(G,R)$ gives $\sum_{i=1}^k a_i\,[X^m]\Pf(A_{\sigma_i}(G,R))=|\Acc_m(G,R)|\ge 1$, so at least one $[X^m]\Pf(A_{\sigma_i}(G,R))$ is nonzero; hence $T_m\le \pford(K_{4m})$.
+
+For the upper bound, let $N_m=(4m-1)!!=|\mathcal{M}(K_{4m})|$. As $\sigma$ varies uniformly over all $(4m)!$ bijections, each fixed matching $M\in\mathcal{M}(K_{4m})$ is carried to a uniformly distributed positional matching on $\{0,\dots,4m-1\}$. Thus $\frac{1}{(4m)!}\sum_\sigma \sgn_\sigma(M)=\frac{1}{N_m}\sum_{M'}\sgn_{\mathrm{id}}(M')=\frac{1}{N_m}\Pf(J_{4m})$, where $J_{2q}$ is the $2q\times 2q$ skew-symmetric matrix with $+1$ above the diagonal. Expanding $\Pf(J_{2q})$ along row $0$ gives $\Pf(J_{2q})=\sum_{j=1}^{2q-1}(-1)^{j-1}\Pf(J_{2q-2})=\Pf(J_{2q-2})=\dots=\Pf(J_0)=1$. Therefore $\frac{N_m}{(4m)!}\sum_\sigma \sgn_\sigma=\mathbf{1}_{N_m}$, placing the all-ones vector $\mathbf{1}_{N_m}$ in the $\mathbb{Q}$-row space $R\subseteq\mathbb{Q}^{N_m}$ of the $(4m)!\times N_m$ sign matrix. Since $\dim_{\mathbb{Q}}R\le N_m$, we can select a row basis of $r\le N_m$ orderings, expressing $\mathbf{1}_{N_m}$ as a $\mathbb{Q}$-linear combination of at most $(4m-1)!!$ rows.
+\end{proof}
+
+\subsection{The \texorpdfstring{$+2$}{+2} threshold separation for \texorpdfstring{$\pford(K_{4m})$}{pford(K4m)}}
+
+\begin{theorem}[Threshold separation]\label{thm:plus}
+For every $m\ge 2$, $\pford(K_{4m})\ge \binom{4m}{2m}/2+2$.
+\end{theorem}
+\begin{proof}
+Set $q=2m\ge 4$ and let $N=\binom{2q}{q}/2$ be the number of unordered balanced bipartitions $\pi=\{S,\overline{S}\}$ of $V_m$ ($|S|=|\overline{S}|=q$). Suppose $\sigma_1,\dots,\sigma_k$ and $a_1,\dots,a_k\in\mathbb{Q}$ satisfy
+\begin{equation}\label{eq:exact-rep}
+\sum_{i=1}^k a_i\,\sgn_{\sigma_i}(M)=1\qquad\text{for all }M\in\mathcal{M}(K_{4m}).
+\end{equation}
+Call $\sigma_i$ \emph{alternating} on $\pi=\{S,\overline{S}\}$ if consecutive positions alternate between $S$ and $\overline{S}$; each $\sigma_i$ alternates on a unique balanced cut $\pi(\sigma_i)$, partitioning $\{1,\dots,k\}$ into $N$ disjoint fibers $F_\pi=\{i : \pi(\sigma_i)=\pi\}$.
+
+First evaluate the cut Pfaffian $s_q=\Pf(B_\sigma(S))$ when $\sigma$ alternates on $\pi=\{S,\overline{S}\}$, say with $S$ at even positions $\{0,2,\dots,2q-2\}$ and $\overline{S}$ at odd positions $\{1,3,\dots,2q-1\}$. We claim $s_q=2^{q-1}$ for all $q\ge 1$. For $q=1$, $\Pf\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)=1=2^0$. For $q\ge 2$, expand $\Pf(B_\sigma(S))$ along row $0$ (which belongs to $S$, so nonzero entries occur only at odd columns $2j-1$ for $1\le j\le q$, each with expansion sign $(-1)^{(2j-1)-1}=+1$):
+\[
+\Pf(B_\sigma(S))=\sum_{j=1}^q B_\sigma(S)_{0,2j-1}\,\Pf\bigl(B_\sigma(S)_{\setminus\{0,2j-1\}}\bigr).
+\]
+Deleting position $0\in S$ and position $2j-1\in\overline{S}$ leaves a balanced $(q-1,q-1)$ bipartite submatrix of order $2q-2$. When $j=1$ (deleting $\{0,1\}$) or $j=q$ (deleting $\{0,2q-1\}$), the remaining $2q-2$ positions still alternate strictly between $S$ and $\overline{S}$, so each contributes $s_{q-1}$. For every interior index $2\le j\le q-1$, deleting odd position $2j-1$ makes the two even positions $2j-2\in S$ and $2j\in S$ adjacent in the reduced index order; by Lemma~\ref{lem:alt}, that minor has Pfaffian $0$. Thus $s_q=2s_{q-1}=2^{q-1}$. (Swapping $S$ and $\overline{S}$ gives the identical matrix $B_\sigma(S)=B_\sigma(\overline{S})$, so $\sum_{M\in\mathcal{M}(G_S)}\sgn_\sigma(M)=2^{q-1}$ for every $\sigma$ alternating on $\pi$.)
+
+Now fix any balanced cut $\pi=\{S,\overline{S}\}$. Whenever $\pi(\sigma_i)\ne\pi$, Lemma~\ref{lem:alt} implies that the cut sum $\sum_{M\in\mathcal{M}(G_\pi)}\sgn_{\sigma_i}(M)$ vanishes. Summing~\eqref{eq:exact-rep} over the $q!$ perfect matchings of $G_\pi$ yields
+\[
+q! = \sum_{M\in\mathcal{M}(G_\pi)}\sum_{i=1}^k a_i\sgn_{\sigma_i}(M) = \sum_{i\in F_\pi} a_i\cdot 2^{q-1},
+\qquad\text{so}\qquad
+\sum_{i\in F_\pi} a_i = \frac{q!}{2^{q-1}} =: c_q.
+\]
+Since $q=2m\ge 4$, $c_q\ge \frac{4!}{2^3}=3>1$; in particular $c_q\ne 0$, so every fiber $F_\pi$ is nonempty and $k=\sum_\pi |F_\pi|\ge N$.
+
+\emph{Eliminating $k=N$:} If $k=N$, then $|F_\pi|=1$ for every $\pi$, so $a_i=c_q$ for every $i\in\{1,\dots,N\}$. Evaluating~\eqref{eq:exact-rep} at any matching $M$ gives $1=c_q\sum_{i=1}^N\sgn_{\sigma_i}(M)=c_q z$ with $z\in\mathbb{Z}$. Since $1=c_q z$ forces $z\ne 0$, we get $1=|c_q|\cdot |z|\ge c_q\ge 3$, a contradiction.
+
+\emph{Eliminating $k=N+1$:} If $k=N+1$, then $|F_{\pi_0}|=2$ for a unique cut $\pi_0$, say $F_{\pi_0}=\{u,v\}$ with $a_u+a_v=c_q$, and $|F_\pi|=1$ ($a_i=c_q$) for all $\pi\ne\pi_0$. On the $q!$ matchings of $G_{\pi_0}$, both $\sigma_u$ and $\sigma_v$ have positive signed sum $2^{q-1}>0$; since $\sgn_{\sigma_u}(M),\sgn_{\sigma_v}(M)\in\{\pm 1\}$, they cannot be negatives of each other everywhere on $\mathcal{M}(G_{\pi_0})$, for otherwise $2^{q-1}=\sum_{M\in\mathcal{M}(G_{\pi_0})}\sgn_{\sigma_u}(M)=-\sum_{M\in\mathcal{M}(G_{\pi_0})}\sgn_{\sigma_v}(M)=-2^{q-1}$. Hence there exists $M_\star\in\mathcal{M}(G_{\pi_0})$ where $\sgn_{\sigma_u}(M_\star)=\sgn_{\sigma_v}(M_\star)=\varepsilon\in\{\pm 1\}$. At $M_\star$, the pair $\{u,v\}$ contributes $a_u\varepsilon+a_v\varepsilon=\varepsilon c_q$, and every singleton fiber $\pi\ne\pi_0$ contributes $\pm c_q$. Thus~\eqref{eq:exact-rep} at $M_\star$ reads $1=c_q z'$ for some integer $z'\in\mathbb{Z}$, again impossible because $c_q\ge 3$. Therefore $k\ge N+2$.
+\end{proof}
+
+\section{Algebraic Structure of Matching-Sign Matrices}\label{sec:structure}
+
+Let $q\ge 1$ and write $A_{\sigma,M}=\sgn_\sigma(M)$ on $K_{2q}$, with $\mathrm{id}=(0,1,\dots,2q-1)$. Orient each edge $e=\{u,v\}$ canonically with $u<v$, and define the inversion indicator $t_\sigma(e)=[\sigma^{-1}(u)>\sigma^{-1}(v)]\in\{0,1\}$.
+
+\begin{proposition}[Sign factorization and full column rank]\label{prop:sign-factor}
+For every $q\ge 1$, bijection $\sigma\in S_{2q}$, and matching $M\in\mathcal{M}(K_{2q})$,
+\begin{equation}\label{eq:sign-factor}
+\sgn_\sigma(M)=\sgn(\sigma)\,\sgn_{\mathrm{id}}(M)\prod_{e\in M}(-1)^{t_\sigma(e)}.
+\end{equation}
+Moreover, the $(2q)!\times (2q-1)!!$ matrix $A_{\mathrm{all}}=(\sgn_\sigma(M))$ has full rational column rank $(2q-1)!!$.
+\end{proposition}
+\begin{proof}
+Let $B$ be the skew-symmetric matrix with $B_{u,v}=+1$ for $0\le u<v<2q$, and let $P_\sigma$ have $(P_\sigma)_{p,v}=[\sigma(p)=v]$, so $\det P_\sigma=\sgn(\sigma)$. For a single matching $M$, restricting $B$ to the edges of $M$ gives $\Pf(B|_M)=\sgn_{\mathrm{id}}(M)$, while $(P_\sigma B|_M P_\sigma^{\mathsf T})_{p,q}=(-1)^{t_\sigma(\{\sigma(p),\sigma(q)\})}$ for $p<q$ whenever $\{\sigma(p),\sigma(q)\}\in M$. Hence $\Pf(P_\sigma B|_M P_\sigma^{\mathsf T})=\sgn_\sigma(M)\prod_{e\in M}(-1)^{t_\sigma(e)}$. Comparing with $\Pf(P_\sigma B|_M P_\sigma^{\mathsf T})=\det(P_\sigma)\Pf(B|_M)=\sgn(\sigma)\sgn_{\mathrm{id}}(M)$ proves~\eqref{eq:sign-factor}.
+
+For full column rank, fix any $M\in\mathcal{M}(K_{2q})$ and choose $\sigma_0$ placing the $q$ edges of $M$ at adjacent pairs $(2r,2r+1)$. For $\eta\in\{0,1\}^q$, let $\sigma_\eta=\sigma_0\circ\prod_{r:\eta_r=1}(2r\;2r+1)$. By the adjacent-swap rule in Theorem~\ref{thm:exist}, $\sgn_{\sigma_\eta}(M)=\sgn_{\sigma_0}(M)$ for all $\eta$, whereas any $M'\ne M$ misses at least one pair $(2r_\star,2r_\star+1)$, so toggling $\eta_{r_\star}$ negates $\sgn_{\sigma_\eta}(M')$. Summing over $\eta\in\{0,1\}^q$ gives $\sum_\eta \sgn_{\sigma_\eta}(M')=2^q\sgn_{\sigma_0}(M)\cdot [M'=M]$, exhibiting $2^q$ times each standard basis vector in the integer column-functional space of $A_{\mathrm{all}}$.
+\end{proof}
+
+\begin{proposition}[Strengthened mod-$2$ cycle criterion for even edge parity]\label{prop:parity}
+Let $\mathcal{F}$ be a nonempty list of orderings on $K_{2q}$ with reference order $\sigma_0\in\mathcal{F}$, and set $u_\sigma=t_\sigma\oplus t_{\sigma_0}\in\mathbb{F}_2^{E(K_{2q})}$ and $W=\operatorname{span}_{\mathbb{F}_2}\{u_\sigma:\sigma\in\mathcal{F}\}$. Let $D_{\mathrm{even}}=\{\sum_{M\in S}\mathbf{1}_M\bmod 2 : S\subseteq\mathcal{M}(K_{2q}),\,|S|\text{ even}\}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $S\subseteq\mathcal{M}(K_{2q})$ satisfies $\sum_{M\in S}\sgn_\sigma(M)=0$ for all $\sigma\in\mathcal{F}$, then $|S|$ is even and $d_2(S):=\sum_{M\in S}\mathbf{1}_M\bmod 2\in D_{\mathrm{even}}\cap W^\perp$.
+\item If $D_{\mathrm{even}}\cap W^\perp=\{0\}$, then for every zero-sum $S$ of $\mathcal{F}$ and every edge $e\in E(K_{2q})$, the degree count $d_e(S)=|\{M\in S:e\in M\}|$ is even (so in particular constant modulo $2$ across every vertex star).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $\sgn_{\sigma_0}(M)\in\{\pm 1\}$, we have $0=\sum_{M\in S}\sgn_{\sigma_0}(M)\equiv |S|\pmod 2$. Multiplying the identity $\sum_{M\in S}\sgn_\sigma(M)=0$ by $\sgn(\sigma)\sgn(\sigma_0)$ and subtracting $\sum_{M\in S}\sgn_{\sigma_0}(M)=0$ via~\eqref{eq:sign-factor} yields
+\[
+\sum_{M\in S}\sgn_{\sigma_0}(M)\bigl((-1)^{\langle u_\sigma,\mathbf{1}_M\rangle}-1\bigr)=0.
+\]
+Because $(-1)^k-1\equiv -2k\pmod 4$ for every $k\in\mathbb{Z}$, dividing by $2$ and reducing modulo $2$ gives $\sum_{M\in S}\langle u_\sigma,\mathbf{1}_M\rangle\equiv \langle u_\sigma,d_2(S)\rangle\equiv 0\pmod 2$, proving~(a). For~(b), $D_{\mathrm{even}}\cap W^\perp=\{0\}$ forces $d_2(S)=0$, i.e., $d_e(S)\equiv 0\pmod 2$ for every edge $e$. (Note also that on $K_{2q}$, any even-$|S|$ vector $d_2(S)$ has degree sum $|S|\equiv 0\pmod 2$ at each vertex $v$, whereas $\deg_{K_{2q}}(v)=2q-1$ is odd, so $d_2(S)$ cannot equal $1\bmod 2$ on all edges incident to $v$; hence constant vertex-star parity is strictly equivalent to $d_2(S)=0$. On $K_8$, $\dim_{\mathbb{F}_2}D_{\mathrm{even}}=20$ whereas unrestricted $\dim_{\mathbb{F}_2}D=21$, explaining why candidate $35$-order families satisfy $\dim(D\cap W^\perp)=1$ yet $\dim(D_{\mathrm{even}}\cap W^\perp)=0$.)
+\end{proof}
+
+\begin{theorem}[Star-gauge $2$-adic filtration and mandatory pair-degree syzygies]\label{thm:filtration}
+Fix canonical circular representatives on $V_m=\{0,\dots,4m-1\}$ ($m\ge 1$) with $\sigma(0)=0$, and let $E'=\binom{V_m\setminus\{0\}}{2}$ ($|E'|=\binom{4m-1}{2}$).
+\begin{enumerate}[label=(\alph*)]
+\item For every canonical circular ordering $\sigma$ and every $M\in\mathcal{M}(K_{4m})$, the unique edge $\{0,v\}\in M$ satisfies $t_\sigma(0,v)=0$, $|M\cap E'|=2m-1$, and over $\mathbb{Z}$,
+\begin{equation}\label{eq:star-poly}
+\sgn(\sigma)\,\sgn_\sigma(M)=\sgn_{\mathrm{id}}(M)\sum_{r=0}^{2m-1}(-2)^r\sum_{I\in\binom{M\cap E'}{r}}\prod_{e\in I}t_\sigma(e).
+\end{equation}
+\item On $K_8$ ($m=2$, $2m-1=3$), the $\mathbb{F}_2$-subspaces of $\mathbb{F}_2^{\mathcal{M}(K_8)}$ spanned by subset indicators $M\mapsto \mathbf{1}_{I\subseteq M}$ of sizes $|I|\le 0,1,2,3$ have cumulative dimensions $(1,21,91,105)$ and successive quotients $(1,20,70,14)$, matching the exact Smith normal form $[1^1,2^{20},4^{70},8^{14}]$ of the $2520\times 105$ circular sign matrix.
+\item Every list $\mathcal{F}$ of $k$ canonical circular orderings on $V_m$ admits at least $k-1-\binom{4m-1}{2}$ linearly independent integer syzygies $\beta\in\mathbb{Z}^{\mathcal{F}}$ satisfying $\sum_{\sigma\in\mathcal{F}}\beta_\sigma=0$ and $\sum_{\sigma\in\mathcal{F}}\beta_\sigma t_\sigma(e)=0$ for all $e\in E'$. On $K_8$, every $35$-order candidate satisfies $k-1-\binom{7}{2}=35-22=13$; setting $\tilde{p}_{ef}(S)=\sum_{M\in S:\{e,f\}\subseteq M}\sgn_{\mathrm{id}}(M)$, $p_{ef}(S)=|\{M\in S:\{e,f\}\subseteq M\}|$, and $q_{efg}(S)=|\{M\in S:\{e,f,g\}\subseteq M\}|$, every zero-sum $S$ of $\mathcal{F}$ satisfies
+\begin{multline*}
+\sum_{\substack{\{e,f\}\subseteq E'\\ e\cap f=\emptyset}}\Bigl(\sum_{\sigma\in\mathcal{F}}\beta_\sigma t_\sigma(e)t_\sigma(f)\Bigr)\tilde{p}_{ef}(S)\\
+\equiv 2\sum_{\substack{\{e,f,g\}\subseteq E'\\ \text{disjoint}}}\Bigl(\sum_{\sigma\in\mathcal{F}}\beta_\sigma t_\sigma(e)t_\sigma(f)t_\sigma(g)\Bigr)q_{efg}(S)\pmod{4},
+\end{multline*}
+and reducing modulo $2$ gives the unsigned pair-degree congruence
+\[
+\sum_{\substack{\{e,f\}\subseteq E'\\ e\cap f=\emptyset}}\Bigl(\sum_{\sigma\in\mathcal{F}}\beta_\sigma t_\sigma(e)t_\sigma(f)\Bigr)p_{ef}(S)\equiv 0\pmod{2}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $\sigma(0)=0$, $\sigma^{-1}(0)=0<\sigma^{-1}(v)$ for every $v\in\{1,\dots,4m-1\}$, so $t_\sigma(0,v)=0$. Every perfect matching $M$ has one edge incident to $0$ and $2m-1$ edges in $E'$; substituting $(-1)^{t_\sigma(e)}=1-2t_\sigma(e)$ into~\eqref{eq:sign-factor} and expanding over subsets $I\subseteq M\cap E'$ yields~\eqref{eq:star-poly}. Part~(b) is verified by exact finite $\mathbb{F}_2$ and integer Smith normal form computation on $K_8$ (the dimensions $1+20+70+14=105$ are compatible with the classical matching-incidence and matching-lattice background~\cite{Thr42,Edm65,Lov87}. The displayed ranks and the Smith invariant factors are separate exact finite computations; equality of their multiplicities is recorded here, without claiming that the polynomial expansion alone determines a Smith normal form). For~(c), the $k$ vectors $(1,t_\sigma)\in\mathbb{Q}^{1+\binom{4m-1}{2}}$ have rank at most $1+\binom{4m-1}{2}$, so their $\mathbb{Q}$-kernel has dimension at least $k-1-\binom{4m-1}{2}$ and possesses an integer basis. For any $\beta$ in this kernel, summing $\beta_\sigma\sgn(\sigma)\sum_{M\in S}\sgn_\sigma(M)=0$ via~\eqref{eq:star-poly} annihilates the $r=0$ and $r=1$ terms identically; at $m=2$, dividing by $4$ and using $-2\sgn_{\mathrm{id}}(M)\equiv 2\pmod 4$ gives the mod-$4$ congruence, and $\tilde{p}_{ef}(S)\equiv p_{ef}(S)\pmod 2$ gives the mod-$2$ reduction.
+\end{proof}
+
+\section{Eight-Vertex Analysis (\texorpdfstring{$35\le T_2\le 49$}{35 <= T2 <= 49}) and Four-Inequality PB Encoding}\label{sec:small}
+
+For $m=1$ ($K_4$), Theorem~\ref{thm:lower} and Proposition~\ref{prop:pf} give $3\le T_1\le \pford(K_4)\le 3!!=3$, so $T_1=\pford(K_4)=3$. On eight vertices ($m=2$), there are $105$ perfect matchings, $35$ balanced cuts, and $2{,}520$ circular ordering classes ($72$ alternating dihedral classes per balanced cut). Theorem~\ref{thm:lower} and Theorem~\ref{thm:plus} give $T_2\ge 35$ and $\pford(K_8)\ge 37$.
+
+\subsection{Necessary realizability structure and a bijective PB encoding}
+
+\begin{lemma}[Support realizability reduction and parallelogram closure]\label{lem:realizable}
+Let $S\subseteq\mathcal{M}(K_{4m})$ and let $U=\bigcup_{M\in S}M\subseteq E(K_{4m})$. Then $S=\Acc_m(G,R)$ for some colored graph $(G,R)$ on $V_m$ if and only if $S=\Acc_m((V_m,U),R')$ for some $R'\subseteq U$. Furthermore, if $S=\Acc_m(G,R)$, then any matching $D\in\mathcal{M}(K_{4m})$ whose edge-indicator satisfies $\mathbf{1}_D=\mathbf{1}_A+\mathbf{1}_B-\mathbf{1}_C$ for some $A,B,C\in S$ must also belong to $S$.
+\end{lemma}
+\begin{proof}
+If $S=\Acc_m(G,R)$, then $U\subseteq E(G)$ and deleting edges in $E(G)\setminus U$ destroys no matching in $S$ and creates no new perfect matching, so $S=\Acc_m((V_m,U),R\cap U)$. Conversely, $(V_m,U)$ is already a graph on $V_m$. For parallelogram closure, $\mathbf{1}_D=\mathbf{1}_A+\mathbf{1}_B-\mathbf{1}_C\ge 0$ implies $D\subseteq A\cup B\subseteq U\subseteq E(G)$, and $|D\cap R|=|A\cap R|+|B\cap R|-|C\cap R|=m+m-m=m$, forcing $D\in\Acc_m(G,R)=S$.
+\end{proof}
+
+To decide certified universality of an ordering list $\mathcal{F}$ on $K_{4m}$ without relying on positive Farkas weights, one encodes the existence of a counterexample $(G,R)$ with $|\Acc_m(G,R)|\ge 1$ and $\sum_{M\in\Acc_m(G,R)}\sgn_\sigma(M)=0$ ($\forall\sigma\in\mathcal{F}$) as a $0$--$1$ pseudo-Boolean (OPB) feasibility problem. Note first that if $|\Acc_m(G,R)|=1$, then $[X^m]\Pf(A_\sigma(G,R))=\pm 1\ne 0$ for every $\sigma$; hence $|\Acc_m(G,R)|\ge 1$ under vanishing Pfaffians is equivalent to $|\Acc_m(G,R)|\ge 2$. Prior separator encodings used $4$ auxiliary binary variables and $14$ inequalities per matching ($476$ variables and $1{,}500$ linking constraints on $K_8$). The next theorem achieves exact bijection with $2$ variables and $4$ inequalities per matching for all $m\ge 1$.
+
+\begin{theorem}[Four-inequality bijective PB matching encoding]\label{thm:min-opb}
+Let $m\ge 1$ and let $M$ be a matching of size $2m$. For any edge-coloring assignment $(r_e,b_e)_{e\in M}\in\{0,1\}^{4m}$ satisfying $r_e+b_e\le 1$, set $R=\sum_{e\in M}r_e$ and $B=\sum_{e\in M}b_e$. Consider the $4$ linear inequalities in $(a_M,w_M)\in\{0,1\}^2$:
+\begin{align}
+R - m\,a_M &\ge 0,\label{eq:opb1}\\
+B - m\,a_M &\ge 0,\label{eq:opb2}\\
+R - (m+1)\,w_M &\ge 0,\label{eq:opb3}\\
+-(m+1)R - B + a_M + (m^2+1)w_M &\ge -(m^2+2m-1).\label{eq:opb4}
+\end{align}
+Then there exists a \emph{unique} pair $(a_M,w_M)\in\{0,1\}^2$ satisfying~\eqref{eq:opb1}--\eqref{eq:opb4}, given by $(a_M,w_M)=(1,0)$ if $R=B=m$, $(0,1)$ if $R\ge m+1$, and $(0,0)$ otherwise; in particular $a_M=[R=m\wedge B=m]$. For $m\in\{1,2\}$, replacing~\eqref{eq:opb4} with $-2R-B+a_M+(m+1)w_M\ge -(3m-1)$ also preserves uniqueness (and equisatisfiability for all $m\ge 1$), yielding a $K_8$ separator with $266$ variables and $450$ linking constraints.
+\end{theorem}
+\begin{proof}
+Since $r_e+b_e\le 1$ on $2m$ edges, $R,B\ge 0$ and $R+B\le 2m$.
+\emph{Case 1 ($R=B=m$):} \eqref{eq:opb3} gives $m\ge (m+1)w_M$, so $w_M=0$; \eqref{eq:opb4} then reads $-(m^2+2m)+a_M\ge -(m^2+2m-1)$, forcing $a_M=1$, and~\eqref{eq:opb1}--\eqref{eq:opb2} hold.
+\emph{Case 2 ($R\le m$ and $(R,B)\ne(m,m)$):} \eqref{eq:opb3} forces $w_M=0$. If $R=m$ and $B\le m-1$, \eqref{eq:opb2} forces $a_M=0$ and $(m+1)R+B\le m(m+1)+(m-1)=m^2+2m-1$; if $R\le m-1$, \eqref{eq:opb1} forces $a_M=0$ and $R+B\le 2m$ gives $(m+1)R+B=mR+(R+B)\le m(m-1)+2m=m^2+m\le m^2+2m-1$ (as $m\ge 1$). In both subcases $(a_M,w_M)=(0,0)$ uniquely satisfies~\eqref{eq:opb1}--\eqref{eq:opb4}.
+\emph{Case 3 ($R\ge m+1$):} Then $B\le 2m-R\le m-1$, so~\eqref{eq:opb2} forces $a_M=0$. At $w_M=0$, $(m+1)R+B\ge (m+1)^2=m^2+2m+1>m^2+2m-1$, violating~\eqref{eq:opb4}; hence $w_M=1$ is forced. At $(a_M,w_M)=(0,1)$, \eqref{eq:opb3} holds and $(m+1)R+B\le 2m(m+1)=(m^2+2m-1)+(m^2+1)$, satisfying~\eqref{eq:opb4}. The $m\in\{1,2\}$ variant is verified identically by case check.
+\end{proof}
+
+\subsection{Certified upper bounds: \texorpdfstring{$T_2\le 53$}{T2 <= 53} (unconditional) and \texorpdfstring{$T_2\le 49$}{T2 <= 49} (graph-realizable)}
+
+\begin{theorem}[Eight-vertex upper bounds]\label{thm:t2-upper}
+On eight vertices ($m=2$), $35\le T_2\le 49$. More precisely:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Subset-universal bound ($53$ orders):} There exists an explicit list of $53$ vertex orderings and positive integer weights $w\in\mathbb{Z}_{>0}^{53}$ ($\min_i w_i=4{,}070$) such that $\sum_{i=1}^{53}w_i\sgn_{\sigma_i}(M)\in [40,32{,}676]$ for every $M\in\mathcal{M}(K_8)$. Hence no nonempty subset $\emptyset\ne S\subseteq\mathcal{M}(K_8)$ (realizable or not) vanishes on all $53$ orderings.
+\item \emph{Graph-realizable universal bound ($49$ orders):} There exists a $49$-ordering sublist $\mathcal{F}_{49}$ (covering all $35$ balanced cuts) such that no $2$-colored graph yes-instance $(G,R)$ on $V_2$ vanishes on all $49$ orderings of $\mathcal{F}_{49}$; hence $T_2\le 49$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Verification summary]
+Part~(a) refines an initial $54$-ordering positive-weight certificate (column sums in $[99{,}997,104{,}813{,}513]$) to a $53$-ordering integer certificate verified independently by exact arithmetic across three distinct implementation suites. For part~(b), $\mathcal{F}_{49}$ has rational row rank $49<105$ and its universality is established here by the exact graph-realizability encoding, independently of whether positive weights exist. Non-universality of $\mathcal{F}_{49}$ over $2$-colored graphs is encoded as the $476$-variable, $1{,}549$-constraint exact $0$--$1$ pseudo-Boolean instance \texttt{fam49.opb} ($28$ edge mutual-exclusion inequalities $r_e+b_e\le 1$, $1{,}470$ matching-linking inequalities whose projection uniquely sets $a_M=[R_M=2\wedge B_M=2]$ on all $3^4=81$ edge colorings, $\sum_M a_M\ge 1$, the global red/blue complementation symmetry-breaking inequality $b_{\{0,1\}}=0$ [\texttt{-1 x2 >= 0}], and $49$ exact zero-Pfaffian equalities $\sum_M\sgn_{\sigma_i}(M)a_M=0$; note that $b_{\{0,1\}}=0$ is valid without loss of generality because complementing $(G,R)\mapsto (G,E(G)\setminus R)$ maps $|M\cap R|\mapsto 4-|M\cap R|$, preserving $\Acc_2(G,R)$ and the target coefficient $[X^2]\Pf(A_\sigma(G,R))$ for every ordering while turning $b_{\{0,1\}}=1$ into $b'_{\{0,1\}}=0$). \texttt{SoPlex}-enabled \texttt{RoundingSat} produced a $26.7\text{ GB}$ cutting-planes refutation \texttt{fam49.pbp} in $17{,}143\text{ s}$, verified twice from scratch by \texttt{VeriPB}~3.0.2 (\texttt{s VERIFIED UNSATISFIABLE}, $360.7\text{ s}$ and $781.1\text{ s}$), while a mutated RUP negative control was rejected with exit code~$1$.
+\end{proof}
+
+\subsection{Cut-class structure and lower-bound counterexample pool}
+
+Exhaustive meet-in-the-middle search over each $72\times 105$ balanced-cut sign block ($\mathbb{Q}$-rank $66$) proves that \textbf{no nonempty matching subset of size $|S|\le 11$} vanishes on all $72$ alternating circular classes of a fixed balanced cut (whereas size-$12$ zero-sum subsets exist, and a non-realizable $96$-matching subset $S_{96}$ annihilates an entire $72$-order cut block). On the lower-bound side, iterative counterexample-guided search (CEGIS) combining a $35$-cut hitting-set SAT master with exact CP-SAT and OPB separators has accumulated \textbf{$732$ validated graph-realizable witness supports}. These are preserved support records, not orbit representatives: they comprise $714$ distinct labelled supports lying in $78$ distinct $S_8$-orbits, whose union contains $998{,}550$ labelled supports (a single-agent finite recount of the archived pool; no completeness of orbit coverage is claimed). The pool has refuting every individual $35$-order candidate tested to date (including the long-standing candidate \texttt{cand-012}, refuted by an explicit $20$-matching yes-instance). Across all $732$ known realizable supports, the circular hit count $|H(S)|\subseteq\mathcal{O}_8$ satisfies $\min_S |H(S)|=72$, so single-orbit symmetric fractional averaging gives $\lceil 2520/72\rceil=35$; the exact value in $[35,49]$ remains open, and further optimum search is paused.
+
+\section{Formal Verification and Trust Boundaries}\label{sec:formal}
+
+Table~\ref{tab:status} summarizes the verification tier of each mathematical result in this work.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.38\textwidth}p{0.27\textwidth}p{0.28\textwidth}@{}}
+\toprule
+Result & Verification tier & Independent checker / replay \\
+\midrule
+Thm.~\ref{thm:lower} ($\binom{4m}{2m}\le 2k$), Cor.~\ref{cor:3m} ($3^m$) & Lean~4.29.1 + Mathlib ($0$ \texttt{sorry}) & WSL2 \texttt{Comparator} + \texttt{nanoda} \\
+Thm.~\ref{thm:exist} (universal existence) & Lean~4.29.1 + Mathlib ($0$ \texttt{sorry}) & WSL2 \texttt{Comparator} + \texttt{nanoda} \\
+Thm.~\ref{thm:plus} ($\pford(K_{4m})\ge \binom{4m}{2m}/2+2$) & Lean~4.29.1 + Mathlib ($0$ \texttt{sorry}) & WSL2 \texttt{Comparator} + \texttt{nanoda} \\
+Prop.~\ref{prop:pf}: sign-row $\implies$ universal & Lean~4.29.1 + Mathlib ($0$ \texttt{sorry}) & \texttt{leanchecker} + \texttt{nanoda} \\
+Prop.~\ref{prop:pf}: $\pford(K_{4m})\le (4m-1)!!$ & Written proof & Cross-family mathematical audit \\
+Props.~\ref{prop:sign-factor}--\ref{prop:parity} (sign factorization, rank, parity) & Written proofs + $K_6,K_8$ scripts & Cross-family mathematical audit \\
+Thm.~\ref{thm:filtration} (star-gauge $2$-adic filtration) & Written proof + $K_4,K_8$ scripts & Exact $\mathbb{F}_2$ replay; separate SNF evidence \\
+Thm.~\ref{thm:min-opb} ($4$-inequality bijective OPB) & Written proof + $m\le 4$ check & Truth-table replay ($29{,}520$ rows) \\
+Thm.~\ref{thm:t2-upper}(a) ($T_1=3$, $T_2\le 54$, $T_2\le 53$) & Exact integer certificates & Stdlib Python + \texttt{VeriPB} ($54$) \\
+Thm.~\ref{thm:t2-upper}(b) ($T_2\le 49$) & OPB + $26.7\text{ GB}$ PB proof & Double \texttt{VeriPB}~3.0.2 + neg.\ ctrl \\
+\bottomrule
+\end{tabular}
+\caption{Verification boundaries across formal, certificate-checked, and written proofs.}\label{tab:status}
+\end{table}
+
+\paragraph{Lean~4, Comparator, and \texttt{nanoda}.}
+All formal proofs compile under Lean~4.29.1 (commit \texttt{f72c35b3}) against locked Mathlib commit \texttt{5e932f97} with \texttt{-DwarningAsError=true}. Every accepted source file in the $24$-module formal bundle contains zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom axioms, and \texttt{\#print axioms} reports only \texttt{[propext, Classical.choice, Quot.sound]}. Both the core binomial/existence specification (phrased on Mathlib's \texttt{SimpleGraph} and \texttt{Subgraph.\allowbreak IsPerfectMatching}) and the $+2$ sign-representation specification were checked inside WSL2 Ubuntu (Linux kernel \texttt{6.18.58.1}, Landlock ABI~v7) using \texttt{leanprover/\allowbreak comparator} (\texttt{2a00b30d}) with \texttt{lean4export}~v4.29.1 and the independent Rust kernel \texttt{ammkrn/nanoda\_lib} (\texttt{0da9f98f}, $54/54$ Rust unit tests passing on Linux), alongside negative controls testing \texttt{sorryAx}, statement mutation, hypothesis weakening, definition tampering, and custom axioms. Note that in the $+2$ formal specification, \texttt{orders i : Equiv.Perm (Fin (4 * m))} denotes vertex-to-position, bridged explicitly to position-to-vertex via \texttt{.symm}; for universally quantified family sizes, this bijection preserves exact cardinality bounds.
+
+\paragraph{Explicit trust disclosures.}
+(1)~Upstream \texttt{Comparator} passes flags to \texttt{landrun} without a \texttt{--} separator before the subcommand, whereas \texttt{landrun~v0.2.0} strips subsequent \texttt{--} arguments needed by \texttt{lean4export}; a $21$-line wrapper (\texttt{landrun-shim}) inserting \texttt{--} is therefore part of the sandbox trusted computing base. (2)~Upstream \texttt{Comparator} invokes Landlock with \texttt{--ro /} and writable paths restricted to \texttt{.lake} during build and empty during export, which enforces write-integrity, execution whitelisting, and TCP blocking, but does not hide read visibility of host paths. (3)~Equivalence between the sign-vector equation $\sum_i a_i\sgn_{\sigma_i}(M)=1$ and the multivariate polynomial definition of $\pford(K_{4m})$, as well as semantic equivalence between \texttt{fam49.opb} and graph-realizable universality on $K_8$, rest on audited written proofs rather than Lean theorems. (4)~Independent human peer review of specification faithfulness and mathematical proofs has not yet taken place.
+
+\section{Limitations and Open Problems}
+
+Theorem~\ref{thm:lower} rules out polynomial-size input-oblivious vertex-ordering lists for univariate Pfaffian Exact Matching tests, even on balanced complete bipartite graphs, without constraining input-adaptive algorithms, multivariate algebraic isolation, or general circuit/Turing complexity. Key open questions include:
+\begin{enumerate}[label=(\arabic*)]
+\item Determining the exact integer value of $T_2\in [35,49]$ (and of $\pford(K_8)\in [37,105]$).
+\item Determining the asymptotic growth of $T_m$ and $\pford(K_{4m})$ between the binomial lower bound and the superexponential upper bound $(4m-1)!!$; no existence of a growth-rate limit is asserted.
+\item Extending exact and asymptotic bounds to unbalanced red targets $r\ne m$ and to $4m+2$ vertices.
+\item Independent human expert assessment of the proofs and of novelty, including the polynomial-identity-testing hitting-set literature.
+\end{enumerate}
+
+\section*{AI Use and Author Responsibility Statement}
+
+This work was carried out in a human-directed, multi-provider research workflow (``AI Discovery Lab'') using the AI systems OpenAI Codex, Anthropic Claude Code (Claude Opus models), and Google Gemini (Gemini~4 Carbon). These systems are research tools, not authors. They performed substantial parts of the work: problem formulation, conjecture generation, written proofs, counterexample search, SAT/CP-SAT/pseudo-Boolean encodings, Lean~4 formalization, cross-model auditing, and drafting of this manuscript.
+
+The human author designed and directed the workflow, chose the research line, set the verification and integrity rules, approved computational resources, and decided which results to publish. The author did not independently re-derive the proofs line by line. The correctness evidence consists of the Lean~4 kernel checks (\texttt{leanchecker}, \texttt{nanoda}, \texttt{Comparator}), the \texttt{VeriPB} proof checks, exact-arithmetic replays, and cross-model AI audits described in Section~\ref{sec:formal}. Cross-model AI audits are error-detection aids. They are not human peer review, and machine-checked correctness is distinct from novelty, which is assessed separately in Section~\ref{sec:related}. The author takes full responsibility for the content of this manuscript, including any errors.
+
+\section*{Data Availability}
+
+Lean~4 source modules, small finite certificates, pseudo-Boolean encodings, verification logs, and standalone standard-library Python replay scripts are included in the accompanying reproducibility package. The large raw and compressed \texttt{fam49} proof files are identified by their SHA-256 digests rather than duplicated in that package. This article is licensed under CC~BY~4.0. The original research code is released under the MIT License, and the original research data and certificates under CC~BY~4.0. Third-party dependencies, including Lean, Mathlib and the solvers and checkers used, remain under their own licenses.
+
+\section*{Funding}
+
+This research received no external funding.
+
+\section*{Conflict of Interest}
+
+The author declares no competing interests.
+
+\section*{Reproducibility Statement}
+
+The accompanying reproducibility archive provides: (i)~the complete $24$-module \texttt{sorry}-free Lean~4.29.1 source bundle with locked Mathlib manifest (\texttt{5e932f97}) and \texttt{leanchecker}, \texttt{nanoda}, and \texttt{Comparator} logs; (ii)~a zero-dependency Python~3 standard-library verifier replaying $T_1=3$, the $54$-order and $53$-order positive integer certificates, the $476$-variable map and embedded byte-identical generator for \texttt{fam49.opb}, the $732$ validated $K_8$ witness supports (with a separate colored-graph realization replay), the star-gauge $2$-adic filtration ranks $(1,21,91,105)$ and mod-$4$/mod-$2$ syzygy checks, and the $29{,}520$-row truth-table verification of Theorem~\ref{thm:min-opb}; and (iii)~the raw-proof SHA-256 digest and an optional locally supplied-file replay command for the $26.7\text{ GB}$ \texttt{VeriPB} proof \texttt{fam49.pbp}.
+
+\paragraph{Scope of the accompanying replay.}
+The default Python checks replay the stated small finite computations and the
+archived certificate encodings; they do not check the large VeriPB proof or
+compile Lean. The $732$ supports are all checked for hitting density, while
+colored-graph realizability for all $732$ records is replayed by the separate
+\texttt{verify\_pool.py} against archived realizations, and the default verifier
+explicitly reconstructs the named three witness graphs. The historical Lean audit records hashes for all $24$ modules, reuses
+$20$ unchanged compiled modules, and recompiles $4$; its kernel checks cover the
+documented target-module dependency closures. Source scanning alone is not a
+kernel proof check. All scripts must be run with assertions enabled.
+
+\begin{thebibliography}{99}
+
+\bibitem{ABCLLS13}
+A.~Anuradha, R.~Balakrishnan, X.~Chen, X.~Li, H.~Lian, and W.~So,
+Skew spectra of oriented bipartite graphs,
+\emph{Electron.\ J.\ Combin.} \textbf{20}(4) (2013), Paper~P18.
+
+\bibitem{BV17}
+A.~V. Babenko and M.~N. Vyalyi,
+On the linear classification of even and odd permutation matrices and the complexity of computing the permanent,
+\emph{Comput.\ Math.\ Math.\ Phys.} \textbf{57}(2) (2017), 362--371
+(DOI: \texttt{10.1134/S0965542517020038}; Math-Net.Ru: \texttt{zvmmf10527}).
+
+\bibitem{Du26}
+Y.~F. Du,
+Bipartite Exact Matching in P,
+preprint, \texttt{arXiv:2604.01571v3} (2026).
+
+\bibitem{Edm65}
+J.~Edmonds,
+Maximum matching and a polyhedron with $0,1$-vertices,
+\emph{J.\ Res.\ Nat.\ Bur.\ Standards Sect.\ B} \textbf{69B} (1965), 125--130.
+
+\bibitem{ESW22}
+N.~El~Maalouly, R.~Steiner, and L.~Wulf,
+Exact matching: correct parity and FPT parameterized by independence number,
+\texttt{arXiv:2207.09797} (2022).
+
+\bibitem{Ful10}
+M.~Fulmek,
+Graphical condensation, overlapping Pfaffians and superpositions of matchings,
+\emph{Electron.\ J.\ Combin.} \textbf{17}(1) (2010), Paper~R83; \texttt{arXiv:0906.4236}.
+
+\bibitem{GKMT17}
+R.~Gurjar, A.~Korwar, J.~Messner, and T.~Thierauf,
+Exact perfect matching in complete graphs,
+\emph{ACM Trans.\ Comput.\ Theory} \textbf{9}(2) (2017), Art.~8 (ECCC TR13-112).
+
+\bibitem{JSY23}
+X.~Jia, O.~Svensson, and W.~Yuan,
+The Exact Bipartite Matching Polytope Has Exponential Extension Complexity,
+in \emph{Proc.\ ACM-SIAM Symp.\ Discrete Algorithms (SODA)}, 2023, 1635--1654; \texttt{arXiv:2211.09106}.
+
+\bibitem{JML26}
+E.~Junchaya, A.~A.~A. Miranda, and C.~L. Lucchesi,
+Lower bounds for the Pfaffian number of graphs,
+\emph{LIPIcs} \textbf{376} (WG 2026), 28:1--28:15; \texttt{arXiv:2603.00334}.
+
+\bibitem{JLM26}
+E.~Junchaya, C.~L. Lucchesi, and A.~A.~A. Miranda,
+The symbolic Pfaffian method~I: A generalization of the Galluccio--Loebl--Tesler theorem,
+preprint, \texttt{arXiv:2611.00468} (2026).
+
+\bibitem{Knu96}
+D.~E. Knuth,
+Overlapping Pfaffians,
+\emph{Electron.\ J.\ Combin.} \textbf{3}(2) (1996), Paper~R5; \texttt{arXiv:math/9503234}.
+
+\bibitem{LM11}
+M.~Loebl and G.~Masbaum,
+On the optimality of the Arf invariant formula for graph polynomials,
+\emph{Adv.\ Math.} \textbf{226} (2011), 332--349; \texttt{arXiv:0908.2925}.
+
+\bibitem{Lov87}
+L.~Lov\'asz,
+Matching structure and the matching lattice,
+\emph{J.\ Combin.\ Theory Ser.\ B} \textbf{43}(2) (1987), 187--222.
+
+\bibitem{ML11}
+A.~A.~A. Miranda and C.~L. Lucchesi,
+Matching signatures and Pfaffian graphs,
+\emph{Discrete Math.} \textbf{311}(4) (2011), 289--294.
+
+\bibitem{MVV87}
+K.~Mulmuley, U.~V. Vazirani, and V.~V. Vazirani,
+Matching is as easy as matrix inversion,
+\emph{Combinatorica} \textbf{7}(1) (1987), 105--113.
+
+\bibitem{Nor08}
+S.~Norine,
+Pfaffian graphs, $T$-joins and crossing numbers,
+\emph{Combinatorica} \textbf{28}(1) (2008), 89--98.
+
+\bibitem{Nor09}
+S.~Norine,
+Drawing $4$-Pfaffian graphs on the torus,
+\emph{Combinatorica} \textbf{29}(1) (2009), 109--119.
+
+\bibitem{PY82}
+C.~H. Papadimitriou and M.~Yannakakis,
+The complexity of restricted spanning tree problems,
+\emph{J.~ACM} \textbf{29}(2) (1982), 285--309.
+
+\bibitem{PS26exp}
+P.~Pant and R.~Singh,
+Exponential lower bounds for the Pfaffian number of graphs,
+preprint, \texttt{arXiv:2605.21077v3} (2026).
+
+\bibitem{PS26odd}
+P.~Pant and R.~Singh,
+An odd Pfaffian number,
+preprint, \texttt{arXiv:2609.22928} (2026).
+
+\bibitem{PS26rec}
+P.~Pant and R.~Singh,
+Pfaffian Recognition is in $\mathsf{coRP}$,
+preprint, \texttt{arXiv:2610.29817v2} (2026).
+
+\bibitem{SY25}
+R.~Sato and Y.~Yamaguchi,
+Exact matching in matrix multiplication time,
+preprint, \texttt{arXiv:2508.04081} (2025).
+
+\bibitem{Seb26}
+A.~Seb\H{o},
+Matchings: source, goal and faithful companion,
+preprint, \texttt{arXiv:2602.03966} (2026).
+
+\bibitem{Thr42}
+R.~M. Thrall,
+On symmetrized Kronecker powers and the structure of the free Lie ring,
+\emph{Amer.\ J.\ Math.} \textbf{64}(1) (1942), 371--388.
+
+\bibitem{Vya21}
+M.~N. Vyalyi,
+Counting the number of perfect matchings, and generalized decision trees,
+\emph{Probl.\ Inf.\ Transm.} \textbf{57}(2) (2021), 143--160
+(DOI: \texttt{10.1134/S0032946021020046}; Math-Net.Ru: \texttt{ppi2341}).
+
+\bibitem{Yus20}
+R.~Yuster,
+Perfect sequence covering arrays,
+\emph{Des.\ Codes Cryptogr.} \textbf{88} (2020), 585--593; \texttt{arXiv:2002.08914}.
+
+\end{thebibliography}
+
+\end{document}

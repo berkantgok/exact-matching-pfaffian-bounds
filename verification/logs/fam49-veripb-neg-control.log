@@ -1,0 +1,7 @@
+Running VeriPB version 3.0.2
+Info: Switched to proof version 2.0 (it is recommended to migrate to proof version 3.0).
+Error: Checking error at /dev/fd/63:42781778
+
+Caused by:
+	The constraint is not implied by reverse unit propagation (RUP) from core and derived database. Rerun with the option '--trace-failed' to see the propagations. A wrong cutting planes ('pol') derivation earlier in the proof can also cause this; add '--trace-pol' (with a trace option such as '--trace-lines') to trace pol derivations.
+veripb exit 1

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the accompanying paper."
+title: "AI-Discovery-Lab: code, formalization and certificates for 'A Binomial Lower Bound for Input-Oblivious Vertex-Ordering Pfaffian Tests for Exact Matching'"
+type: software
+authors:
+  - family-names: "Gök"
+    given-names: "Ali Berkant"
+    affiliation: "Independent Researcher, Türkiye"
+version: "1.0.0"
+date-released: "2026-11-29"
+license: MIT
+repository-code: "https://github.com/berkantgok/AI-Discovery-Lab"
+keywords:
+  - exact matching
+  - Pfaffian
+  - lower bounds
+  - Lean 4
+  - formal verification
+  - pseudo-Boolean proof certificates
+preferred-citation:
+  type: article
+  title: "A Binomial Lower Bound for Input-Oblivious Vertex-Ordering Pfaffian Tests for Exact Matching"
+  authors:
+    - family-names: "Gök"
+      given-names: "Ali Berkant"
+      affiliation: "Independent Researcher, Türkiye"
+  year: 2026
+  status: preprint
+  notes: "Not peer reviewed. Prepared with substantial assistance from AI systems (OpenAI Codex, Anthropic Claude Code, Google Gemini), which are not authors."

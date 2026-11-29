@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite the accompanying paper."
-title: "AI-Discovery-Lab: code, formalization and certificates for 'A Binomial Lower Bound for Input-Oblivious Vertex-Ordering Pfaffian Tests for Exact Matching'"
+title: "Exact Matching — Pfaffian Bounds: code, formalization and certificates for 'A Binomial Lower Bound for Input-Oblivious Vertex-Ordering Pfaffian Tests for Exact Matching'"
 type: software
 authors:
   - family-names: "Gök"
@@ -9,7 +9,7 @@ authors:
 version: "1.0.0"
 date-released: "2026-11-29"
 license: MIT
-repository-code: "https://github.com/berkantgok/AI-Discovery-Lab"
+repository-code: "https://github.com/berkantgok/exact-matching-pfaffian-bounds"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24652630"

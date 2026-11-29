@@ -2,14 +2,14 @@
 
 Paths in this file are relative to the repository root.
 
-## 1. Large proof files (not in this repository; a Zenodo deposit is planned, DOI not yet assigned)
+## 1. Large proof files (not in this repository; archived on Zenodo, [doi:10.5281/zenodo.24652630](https://doi.org/10.5281/zenodo.24652630))
 
 | File | Availability | Bytes | SHA-256 |
 |---|---|---|---|
 | `fam49.pbp` (raw cutting-planes proof) | derivable from the `.gz` | 26,709,742,812 | `14449ae56bd42c0254918f5c9eee500b6de4d3a7dd9ae1f8ad760dfa2ed51950` |
-| `fam49.pbp.gz` (gzip of the above) | planned Zenodo deposit | 8,648,819,049 | `c312d249a196700dad7eb336887c25a9f8f3d99de5fc220fd4970349f4222d17` |
+| `fam49.pbp.gz` (gzip of the above) | Zenodo record [24652630](https://zenodo.org/records/24652630), as 17 byte-level parts `fam49.pbp.gz.part000` … `part016` | 8,648,819,049 | `c312d249a196700dad7eb336887c25a9f8f3d99de5fc220fd4970349f4222d17` |
 
-The raw hash was recorded when the proof was generated (28 Nov 2026) and re-checked during the Codex audit. The `.gz` hash was computed for the first time on 29 Nov 2026. This repository carries only the hashes.
+The raw hash was recorded when the proof was generated (28 Nov 2026) and re-checked during the Codex audit. The `.gz` hash was computed for the first time on 29 Nov 2026. This repository carries only the hashes. The Zenodo record also holds `JOIN-INSTRUCTIONS.md`, `SHA256SUMS-parts.txt` and `parts-sizes.tsv` for rejoining and verifying the parts; see also [`REPRODUCE.md`](../REPRODUCE.md), section 3.
 
 ## 2. Small certificates (in `certificates/`)
 

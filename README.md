@@ -1,17 +1,21 @@
-# AI-Discovery-Lab
+# Exact Matching — Pfaffian Bounds
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24652630.svg)](https://doi.org/10.5281/zenodo.24652630)
 
-AI-assisted mathematical discovery, formal verification and reproducible research.
+Formal proofs and computational bounds for input-oblivious Pfaffian tests for Exact Matching.
 
-This repository accompanies the paper
+**Main results.** For deterministic tests that fix a list of vertex orderings in advance and check one Pfaffian coefficient per ordering:
+- **Lower bound:** any list that is correct on all 4m-vertex instances needs at least ½ · C(4m, 2m) = Θ(2ⁿ/√n) orderings, so at least 3ᵐ. This is formalized in Lean 4.
+- **Upper bound:** every yes-instance is detected by some ordering. A universal list of size pf_ord(K₄ₘ) ≤ (4m−1)!! therefore exists.
+- **Threshold refinement:** for m ≥ 2, exact representation needs pf_ord(K₄ₘ) ≥ ½ · C(4m, 2m) + 2. This is formalized in Lean 4.
+- **Eight vertices:** 35 ≤ T₂ ≤ 49. The upper bound is backed by a pseudo-Boolean unsatisfiability proof checked twice with VeriPB 3.0.2. The exact value of T₂ is open.
 
 > **A Binomial Lower Bound for Input-Oblivious Vertex-Ordering Pfaffian Tests for Exact Matching**
 > Ali Berkant Gök, Independent Researcher, Türkiye (2026). Preprint, not peer reviewed.
 > [`papers/binomial-lower-bound-pfaffian-tests.pdf`](papers/binomial-lower-bound-pfaffian-tests.pdf) (15 pages)
 > Zenodo: [doi:10.5281/zenodo.24652630](https://doi.org/10.5281/zenodo.24652630) (paper, full VeriPB proof certificate and reproducibility package)
 
-It contains the paper source, the Lean 4 formalization, the finite certificates, and the scripts needed to re-check the results.
+This repository contains the paper source, the Lean 4 formalization, the finite certificates, and the scripts needed to re-check the results. The research was carried out with substantial assistance from AI systems; see [How the work was done](#how-the-work-was-done).
 
 ## The problem
 

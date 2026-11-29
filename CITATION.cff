@@ -10,6 +10,10 @@ version: "1.0.0"
 date-released: "2026-11-29"
 license: MIT
 repository-code: "https://github.com/berkantgok/AI-Discovery-Lab"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24652630"
+    description: "Zenodo record: preprint, full VeriPB proof certificate and reproducibility package"
 keywords:
   - exact matching
   - Pfaffian
@@ -26,4 +30,8 @@ preferred-citation:
       affiliation: "Independent Researcher, Türkiye"
   year: 2026
   status: preprint
+  doi: "10.5281/zenodo.24652630"
+  url: "https://doi.org/10.5281/zenodo.24652630"
+  publisher:
+    name: "Zenodo"
   notes: "Not peer reviewed. Prepared with substantial assistance from AI systems (OpenAI Codex, Anthropic Claude Code, Google Gemini), which are not authors."

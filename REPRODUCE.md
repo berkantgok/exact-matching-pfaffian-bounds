@@ -63,7 +63,7 @@ The script reports the axioms of the main theorems. Only `propext`, `Classical.c
 
 ## 3. The large VeriPB proof (T₂ ≤ 49)
 
-The proof is **not in this repository**. A Zenodo deposit is planned and its DOI is not yet assigned.
+The proof is **not in this repository**. It is archived on Zenodo: **[doi:10.5281/zenodo.24652630](https://doi.org/10.5281/zenodo.24652630)** (https://zenodo.org/records/24652630). Download all 17 parts and `SHA256SUMS-parts.txt` from that record.
 
 | File | Bytes | SHA-256 |
 |---|---|---|

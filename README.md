@@ -1,5 +1,7 @@
 # AI-Discovery-Lab
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24652630.svg)](https://doi.org/10.5281/zenodo.24652630)
+
 AI-assisted mathematical discovery, formal verification and reproducible research.
 
 This repository accompanies the paper
@@ -7,6 +9,7 @@ This repository accompanies the paper
 > **A Binomial Lower Bound for Input-Oblivious Vertex-Ordering Pfaffian Tests for Exact Matching**
 > Ali Berkant Gök, Independent Researcher, Türkiye (2026). Preprint, not peer reviewed.
 > [`papers/binomial-lower-bound-pfaffian-tests.pdf`](papers/binomial-lower-bound-pfaffian-tests.pdf) (15 pages)
+> Zenodo: [doi:10.5281/zenodo.24652630](https://doi.org/10.5281/zenodo.24652630) (paper, full VeriPB proof certificate and reproducibility package)
 
 It contains the paper source, the Lean 4 formalization, the finite certificates, and the scripts needed to re-check the results.
 
@@ -68,7 +71,7 @@ python -B verify_all.py      # 8 finite checks, including certificates and the O
 python -B verify_pool.py     # colored-graph realizations of all 732 witness supports
 ```
 
-[`REPRODUCE.md`](REPRODUCE.md) covers the Lean build, the independent cross-check, and how to verify the large VeriPB proof.
+[`REPRODUCE.md`](REPRODUCE.md) covers the Lean build, the independent cross-check, and how to verify the large VeriPB proof. The proof itself (17 parts, 8.65 GB) is archived on Zenodo: https://doi.org/10.5281/zenodo.24652630.
 
 ## Repository layout
 
@@ -85,7 +88,11 @@ verify_pool.py   witness realization verifier
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff). No DOI or arXiv identifier exists yet.
+See [`CITATION.cff`](CITATION.cff).
+
+> Ali Berkant Gök (2026). *A Binomial Lower Bound for Input-Oblivious Vertex-Ordering Pfaffian Tests for Exact Matching*. Preprint, Zenodo. https://doi.org/10.5281/zenodo.24652630
+
+No arXiv identifier exists yet.
 
 ## License
 

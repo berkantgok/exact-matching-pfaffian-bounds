@@ -70,7 +70,17 @@ The proof is **not in this repository**. A Zenodo deposit is planned and its DOI
 | `fam49.pbp` | 26,709,742,812 | `14449ae56bd42c0254918f5c9eee500b6de4d3a7dd9ae1f8ad760dfa2ed51950` |
 | `fam49.pbp.gz` | 8,648,819,049 | `c312d249a196700dad7eb336887c25a9f8f3d99de5fc220fd4970349f4222d17` |
 
-With VeriPB 3.0.2 and about 27 GB of free disk:
+On Zenodo, `fam49.pbp.gz` is split into 17 byte-level parts: `fam49.pbp.gz.part000` … `part016`, each 500 MiB except the last. The deposit includes `SHA256SUMS-parts.txt` and `JOIN-INSTRUCTIONS.md`. To rejoin the parts:
+
+```bash
+sha256sum -c SHA256SUMS-parts.txt && cat fam49.pbp.gz.part0* > fam49.pbp.gz      # Linux/macOS
+```
+```bat
+:: Windows: binary concatenation in name order (the full command is in JOIN-INSTRUCTIONS.md)
+copy /b fam49.pbp.gz.part000+fam49.pbp.gz.part001+...+fam49.pbp.gz.part016 fam49.pbp.gz
+```
+
+Then, with VeriPB 3.0.2 and about 36 GB of free disk:
 
 ```bash
 sha256sum fam49.pbp.gz && gunzip -k fam49.pbp.gz && sha256sum fam49.pbp
